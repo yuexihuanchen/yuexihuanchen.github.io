@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang=zh-CN>
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta property="og:description" content="">
+    <meta property="og:type" content="website">
+    <meta name="description" content="">
+    <meta name="keyword"  content="">
+    <link rel="shortcut icon" href="/img/favicon.ico">
+
+    <title>
+        
+        力扣 1357. 每隔 n 个顾客打折 - yuexihuachen
+        
+    </title>
+
+    <!-- Custom CSS -->
+    
+<link rel="stylesheet" href="/css/aircloud.css">
+
+    <link rel="stylesheet" href="/css/blog.css?v=20261127-6">
+    
+<link rel="stylesheet" href="/css/gitment.css">
+
+    <!--<link rel="stylesheet" href="https://imsun.github.io/gitment/style/default.css">-->
+    <link href="//at.alicdn.com/t/font_620856_28hi1hpxx24.css" rel="stylesheet" type="text/css">
+    <!-- ga & ba script hoook -->
+    <script></script>
+
+    
+
+
+
+
+
+
+
+
+
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+<body class="blog-site">
+
+<div class="site-nav-toggle" id="site-nav-toggle">
+    <button type="button" aria-label="导航菜单" aria-controls="nav-content" aria-expanded="false">
+        <span class="btn-bar"></span>
+        <span class="btn-bar"></span>
+        <span class="btn-bar"></span>
+    </button>
+</div>
+
+
+
+<div class="index-container">
+    
+    <div class="index-left">
+        
+<div class="nav" id="nav">
+    <div class="avatar-name">
+        <div class="avatar ">
+            <img src="/img/avatar.jpg" alt="yuexihuachen 的头像" />
+        </div>
+        <div class="name">
+            <i>yuexihuachen</i>
+        </div>
+    </div>
+    <div class="contents" id="nav-content">
+        <ul>
+            <li >
+                <a href="/" >
+                    <i class="iconfont icon-shouye1"></i>
+                    <span>首页</span>
+                </a>
+            </li>
+            <li >
+                <a href="/leetcode/" >
+                    <span>力扣每日一题</span>
+                </a>
+            </li>
+            <li >
+                <a href="/tags" >
+                    <i class="iconfont icon-biaoqian1"></i>
+                    <span>标签</span>
+                </a>
+            </li>
+            <li >
+                <a href="/archives" >
+                    <i class="iconfont icon-guidang2"></i>
+                    <span>归档</span>
+                </a>
+            </li>
+            <li>
+                <a target="_blank" rel="noopener" href="https://my-site-pink-iota.vercel.app/">
+                    <i class="iconfont icon-shoucang1" aria-hidden="true"></i>
+                    <span>数字花园</span>
+                </a>
+            </li>
+            <li >
+                <a href="/collect/" >
+                    <i class="iconfont icon-shoucang1"></i>
+                    <span>收藏</span>
+                </a>
+            </li>
+            <li >
+                <a href="/about/" >
+                    <i class="iconfont icon-guanyu2"></i>
+                    <span>关于</span>
+                </a>
+            </li>
+            
+            <li>
+                <button id="search" type="button">
+                    <i class="iconfont icon-sousuo1"></i>
+                    <span>搜索</span>
+                </button>
+            </li>
+            
+        </ul>
+    </div>
+    
+        <div id="toc" class="toc-article">
+    <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#1357-%E6%AF%8F%E9%9A%94-n-%E4%B8%AA%E9%A1%BE%E5%AE%A2%E6%89%93%E6%8A%98"><span class="toc-text">1357. 每隔 n 个顾客打折</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E9%A2%98%E7%9B%AE%E6%8F%8F%E8%BF%B0"><span class="toc-text">一、题目描述</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E8%A7%A3%E9%A2%98%E6%80%9D%E8%B7%AF"><span class="toc-text">二、解题思路</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E6%AD%A3%E5%B8%B8%E5%AE%9E%E7%8E%B0"><span class="toc-text">三、正常实现</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81C-20-%E5%87%BD%E6%95%B0%E5%BC%8F%E9%A3%8E%E6%A0%BC%E5%AE%9E%E7%8E%B0"><span class="toc-text">四、C++20 函数式风格实现</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81C-20-%E5%87%BD%E6%95%B0%E5%BC%8F%E7%BC%96%E7%A8%8B%E8%AF%AD%E6%B3%95"><span class="toc-text">五、C++20 函数式编程语法</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-Lambda%EF%BC%9A%E5%8C%BF%E5%90%8D%E5%87%BD%E6%95%B0"><span class="toc-text">1. Lambda：匿名函数</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-ranges-transform%EF%BC%9A%E8%BD%AC%E6%8D%A2%E5%B9%B6%E8%BE%93%E5%87%BA"><span class="toc-text">2. ranges::transform：转换并输出</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-views-transform%EF%BC%9A%E5%88%9B%E5%BB%BA%E8%BD%AC%E6%8D%A2%E8%A7%86%E5%9B%BE"><span class="toc-text">3. views::transform：创建转换视图</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-inner-product%EF%BC%9A%E5%AF%B9%E5%BA%94%E7%9B%B8%E4%B9%98%E5%B9%B6%E7%B4%AF%E5%8A%A0"><span class="toc-text">4. inner_product：对应相乘并累加</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-%E4%B8%89%E7%9B%AE%E8%BF%90%E7%AE%97%E7%AC%A6%EF%BC%9A%E4%BB%A3%E6%9B%BF-if-else"><span class="toc-text">5. 三目运算符：代替 if-else</span></a></li></ol></li></ol></li></ol>
+</div>
+    
+</div>
+
+
+<div class="search-field" id="search-field">
+    <div class="search-bg" id="search-bg"></div>
+    <div class="search-container">
+        <div class="search-input">
+            <span id="esc-search"> <i class="icon-fanhui iconfont"></i></span>
+            <input id="search-input" aria-label="搜索"/>
+            <span id="begin-search">搜索</span>
+        </div>
+        <div class="search-result-container" id="search-result-container">
+
+        </div>
+    </div>
+</div>
+
+        
+    </div>
+    
+    <div class="index-middle blog-content">
+        <!-- Main Content -->
+        
+
+
+<div class="post-container">
+    <div class="post-title">
+        力扣 1357. 每隔 n 个顾客打折
+    </div>
+
+    <div class="post-meta">
+        <span class="attr">发布于：<span>2026-11-30 19:32:22</span></span>
+        
+        <span class="attr">标签：/
+        
+        <a class="tag" href="/tags/#模拟" title="模拟">模拟</a>
+        <span>/</span>
+        
+        <a class="tag" href="/tags/#C++20" title="C++20">C++20</a>
+        <span>/</span>
+        
+        <a class="tag" href="/tags/#Ranges" title="Ranges">Ranges</a>
+        <span>/</span>
+        
+        </span>
+        
+        <span class="attr">本文浏览 <strong id="busuanzi_value_page_pv" aria-live="polite">—</strong> 次</span>
+        
+            <span class="attr"><a href="/leetcode/">力扣每日一题</a></span>
+        
+    </div>
+    <div class="post-content ">
+        <h1 id="1357-每隔-n-个顾客打折"><a href="#1357-每隔-n-个顾客打折" class="headerlink" title="1357. 每隔 n 个顾客打折"></a>1357. 每隔 n 个顾客打折</h1><p><em>今天的每日一题很没意思，一个普普通通的模拟，就不写这个题解了，不过我发现了一个有意思的写法，不手写for循环，if-else 语句，用c++20的函数式编程来写。</em> 主包要不然上午就更新，今天上午上课，下午开会，熬到了晚上。<del>嘤嘤嘤</del></p>
+<h2 id="一、题目描述"><a href="#一、题目描述" class="headerlink" title="一、题目描述"></a>一、题目描述</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">**原题链接：** [LeetCode 1357. 每隔 n 个顾客打折](https://leetcode.cn/problems/apply-discount-every-n-orders/)</span><br></pre></td></tr></table></figure>
+
+<p>设计一个收银系统 <code>Cashier</code>，实现以下功能：</p>
+<ul>
+<li><p><code>Cashier(int n, int discount, vector&lt;int&gt;&amp; products, vector&lt;int&gt;&amp; prices)</code>：初始化收银系统。</p>
+<ul>
+<li><p><code>n</code>：每隔多少位顾客享受一次折扣。</p>
+</li>
+<li><p><code>discount</code>：折扣百分比。</p>
+</li>
+<li><p><code>products</code>：商品 ID。</p>
+</li>
+<li><p><code>prices</code>：对应商品的价格。</p>
+</li>
+</ul>
+</li>
+<li><p><code>getBill(product, amount)</code>：计算本次购物的总价。</p>
+<ul>
+<li><p><code>product[i]</code> 表示购买的商品 ID。</p>
+</li>
+<li><p><code>amount[i]</code> 表示购买该商品的数量。</p>
+</li>
+<li><p>每第 n、2n、3n……位顾客享受折扣。</p>
+</li>
+</ul>
+</li>
+</ul>
+<p>返回本次购物的实际金额。</p>
+<h2 id="二、解题思路"><a href="#二、解题思路" class="headerlink" title="二、解题思路"></a>二、解题思路</h2><p>这道题可以拆成三个小问题：</p>
+<p><strong>1. 建立商品价格表</strong></p>
+<p>把商品 ID 和价格对应起来，使用 <code>unordered_map</code> 存储。</p>
+<p>例如：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">products = &#123;1, 2, 3&#125;;</span><br><span class="line">prices   = &#123;100, 200, 300&#125;;</span><br></pre></td></tr></table></figure>
+
+<p>建立映射：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">商品 ID    价格</span><br><span class="line">  1       100</span><br><span class="line">  2       200</span><br><span class="line">  3       300</span><br></pre></td></tr></table></figure>
+
+<p><strong>2. 计算购物总价</strong></p>
+<p>遍历顾客购买的商品，根据商品 ID 查询价格，再乘以购买数量：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">总价 = 商品价格 × 购买数量</span><br></pre></td></tr></table></figure>
+
+<p>把所有商品的金额累加起来。</p>
+<p><strong>3. 判断是否享受折扣</strong></p>
+<p>使用一个计数器记录顾客人数。</p>
+<p>每来一位顾客，计数器加一；当人数达到 n 的倍数时，乘以折扣系数。</p>
+<p>例如，折扣为 20%，实际支付系数就是 0.8。</p>
+<hr>
+<h2 id="三、正常实现"><a href="#三、正常实现" class="headerlink" title="三、正常实现"></a>三、正常实现</h2><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">Cashier</span> &#123;</span><br><span class="line"></span><br><span class="line"><span class="keyword">private</span>:</span><br><span class="line"></span><br><span class="line">    <span class="type">int</span> customers = <span class="number">0</span>; <span class="comment">//  顾客数量</span></span><br><span class="line"></span><br><span class="line">    <span class="type">int</span> n;</span><br><span class="line"></span><br><span class="line">    <span class="type">double</span> discount;</span><br><span class="line"></span><br><span class="line">    unordered_map&lt;<span class="type">int</span>,<span class="type">int</span>&gt;product_to_price; <span class="comment">//建立映射</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span>:</span><br><span class="line"></span><br><span class="line">    <span class="built_in">Cashier</span>(<span class="type">int</span> n, <span class="type">int</span> discount, vector&lt;<span class="type">int</span>&gt;&amp; products, vector&lt;<span class="type">int</span>&gt;&amp; prices):<span class="built_in">n</span>(n),<span class="built_in">discount</span>(<span class="number">1</span>-discount/<span class="number">100.0</span>) &#123;</span><br><span class="line"></span><br><span class="line">        <span class="keyword">for</span>(<span class="type">int</span> i = <span class="number">0</span>; i &lt; products.<span class="built_in">size</span>(); i++)&#123;</span><br><span class="line"></span><br><span class="line">            product_to_price[products[i]] = prices[i];  <span class="comment">//第products[i]商品的价格prices[i]</span></span><br><span class="line"></span><br><span class="line">        &#125;</span><br><span class="line"></span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="function"><span class="type">double</span> <span class="title">getBill</span><span class="params">(vector&lt;<span class="type">int</span>&gt; product, vector&lt;<span class="type">int</span>&gt; amount)</span> </span>&#123;</span><br><span class="line"></span><br><span class="line">        <span class="type">double</span> bill = <span class="number">0</span>;</span><br><span class="line"></span><br><span class="line">        <span class="keyword">for</span>(<span class="type">int</span> i = <span class="number">0</span> ; i&lt; product.<span class="built_in">size</span>(); i++)&#123;</span><br><span class="line"></span><br><span class="line">            bill += product_to_price[product[i]] * amount[i];</span><br><span class="line"></span><br><span class="line">        &#125;</span><br><span class="line"></span><br><span class="line">  </span><br><span class="line"></span><br><span class="line">        customers++;</span><br><span class="line"></span><br><span class="line">        <span class="keyword">if</span>(customers%n == <span class="number">0</span>) bill *= discount;</span><br><span class="line"></span><br><span class="line">  </span><br><span class="line"></span><br><span class="line">        <span class="keyword">return</span> bill;</span><br><span class="line"></span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">&#125;;</span><br><span class="line"></span><br><span class="line">  </span><br><span class="line"></span><br><span class="line"><span class="comment">/**</span></span><br><span class="line"><span class="comment"></span></span><br><span class="line"><span class="comment"> * Your Cashier object will be instantiated and called as such:</span></span><br><span class="line"><span class="comment"></span></span><br><span class="line"><span class="comment"> * Cashier* obj = new Cashier(n, discount, products, prices);</span></span><br><span class="line"><span class="comment"></span></span><br><span class="line"><span class="comment"> * double param_1 = obj-&gt;getBill(product,amount);</span></span><br><span class="line"><span class="comment"></span></span><br><span class="line"><span class="comment"> */</span></span><br></pre></td></tr></table></figure>
+
+<h2 id="四、C-20-函数式风格实现"><a href="#四、C-20-函数式风格实现" class="headerlink" title="四、C++20 函数式风格实现"></a>四、C++20 函数式风格实现</h2><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">Cashier</span> &#123;</span><br><span class="line"></span><br><span class="line"><span class="keyword">private</span>:</span><br><span class="line"></span><br><span class="line">    <span class="type">int</span> customers = <span class="number">0</span>; <span class="comment">//  顾客数量</span></span><br><span class="line"></span><br><span class="line">    <span class="type">int</span> n;</span><br><span class="line"></span><br><span class="line">    <span class="type">double</span> discount;</span><br><span class="line"></span><br><span class="line">    unordered_map&lt;<span class="type">int</span>,<span class="type">int</span>&gt;product_to_price; <span class="comment">//建立映射</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span>:</span><br><span class="line"></span><br><span class="line">    <span class="built_in">Cashier</span>(<span class="type">int</span> n, <span class="type">int</span> discount, vector&lt;<span class="type">int</span>&gt;&amp; products, vector&lt;<span class="type">int</span>&gt;&amp; prices):<span class="built_in">n</span>(n),<span class="built_in">discount</span>(<span class="number">1</span>-discount/<span class="number">100.0</span>) &#123;</span><br><span class="line"></span><br><span class="line">        <span class="comment">// 将商品 ID 和价格转换成键值对，插入 Map</span></span><br><span class="line"></span><br><span class="line">        <span class="keyword">auto</span> ins = <span class="built_in">inserter</span>(product_to_price,product_to_price.<span class="built_in">end</span>());</span><br><span class="line"></span><br><span class="line">  </span><br><span class="line"></span><br><span class="line">        ranges::<span class="built_in">transform</span>(products,prices,ins, [](<span class="type">int</span> k, <span class="type">int</span> v)&#123;</span><br><span class="line"></span><br><span class="line">            <span class="keyword">return</span> pair&#123;k,v&#125;;</span><br><span class="line"></span><br><span class="line">        &#125;);</span><br><span class="line"></span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="function"><span class="type">double</span> <span class="title">getBill</span><span class="params">(vector&lt;<span class="type">int</span>&gt; product, vector&lt;<span class="type">int</span>&gt; amount)</span> </span>&#123;</span><br><span class="line"></span><br><span class="line">        customers = (customers<span class="number">+1</span>)%n; <span class="comment">//顾客数加1</span></span><br><span class="line"></span><br><span class="line">  </span><br><span class="line"></span><br><span class="line">        <span class="type">double</span> disp = customers == <span class="number">0</span> ? discount : <span class="number">1.0</span>; <span class="comment">//判断是否享有折扣</span></span><br><span class="line"></span><br><span class="line">  </span><br><span class="line"></span><br><span class="line">        <span class="comment">// 商品id转换为价格</span></span><br><span class="line"></span><br><span class="line">        <span class="keyword">auto</span> vprs = product | views::<span class="built_in">transform</span>(</span><br><span class="line"></span><br><span class="line">            [<span class="keyword">this</span>](<span class="type">int</span> id)-&gt;<span class="type">long</span> <span class="type">long</span>&#123;</span><br><span class="line"></span><br><span class="line">                <span class="keyword">return</span> product_to_price.<span class="built_in">at</span>(id);</span><br><span class="line"></span><br><span class="line">            &#125;</span><br><span class="line"></span><br><span class="line">        );</span><br><span class="line"></span><br><span class="line">        <span class="comment">// 对应相乘并累加，计算总价</span></span><br><span class="line"></span><br><span class="line">        <span class="keyword">return</span> <span class="built_in">inner_product</span>(vprs.<span class="built_in">begin</span>(),vprs.<span class="built_in">end</span>(),amount.<span class="built_in">begin</span>(),<span class="number">0LL</span>)*disp;</span><br><span class="line"></span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">&#125;;</span><br><span class="line"></span><br><span class="line">  </span><br><span class="line"></span><br><span class="line"><span class="comment">/**</span></span><br><span class="line"><span class="comment"></span></span><br><span class="line"><span class="comment"> * Your Cashier object will be instantiated and called as such:</span></span><br><span class="line"><span class="comment"></span></span><br><span class="line"><span class="comment"> * Cashier* obj = new Cashier(n, discount, products, prices);</span></span><br><span class="line"><span class="comment"></span></span><br><span class="line"><span class="comment"> * double param_1 = obj-&gt;getBill(product,amount);</span></span><br><span class="line"><span class="comment"></span></span><br><span class="line"><span class="comment"> */</span></span><br></pre></td></tr></table></figure>
+
+<h2 id="五、C-20-函数式编程语法"><a href="#五、C-20-函数式编程语法" class="headerlink" title="五、C++20 函数式编程语法"></a>五、C++20 函数式编程语法</h2><p>这份代码最大的特点是：<strong>不需要自己写很多 for 循环，而是使用标准库算法描述数据应该如何转换和计算。</strong></p>
+<h3 id="1-Lambda：匿名函数"><a href="#1-Lambda：匿名函数" class="headerlink" title="1. Lambda：匿名函数"></a>1. Lambda：匿名函数</h3><p>基本格式：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">[capture](参数) &#123;</span><br><span class="line">    函数体</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<p>例如：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">auto add = [](int a, int b) &#123;</span><br><span class="line">    return a + b;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<p>相当于普通函数：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">int add(int a, int b) &#123;</span><br><span class="line">    return a + b;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>常见捕获方式：</p>
+<table>
+<thead>
+<tr>
+<th>写法</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[]</code></td>
+<td>不捕获外部变量</td>
+</tr>
+<tr>
+<td><code>[&amp;]</code></td>
+<td>按引用捕获</td>
+</tr>
+<tr>
+<td><code>[=]</code></td>
+<td>按值捕获</td>
+</tr>
+<tr>
+<td><code>[this]</code></td>
+<td>捕获当前对象指针</td>
+</tr>
+</tbody></table>
+<p>本题中的：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">[this](int id) &#123;</span><br><span class="line">    return product_to_price.at(id);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>就是通过 <code>this</code> 访问当前对象的商品价格表。</p>
+<h3 id="2-ranges-transform：转换并输出"><a href="#2-ranges-transform：转换并输出" class="headerlink" title="2. ranges::transform：转换并输出"></a>2. ranges::transform：转换并输出</h3><p>作用：遍历数据，对每个元素执行转换，然后把结果写入目标位置。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">ranges::transform(</span><br><span class="line">    products, prices, ins,</span><br><span class="line">    [](int k, int v) &#123;</span><br><span class="line">        return pair&#123;k, v&#125;;</span><br><span class="line">    &#125;</span><br><span class="line">);</span><br></pre></td></tr></table></figure>
+
+<p>相当于传统写法：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">for (int i = 0; i &lt; products.size(); i++) &#123;</span><br><span class="line">    product_to_price[products[i]] = prices[i];</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>可以理解为：把两个数组对应位置的元素组合起来，再放进 Map。</p>
+<h3 id="3-views-transform：创建转换视图"><a href="#3-views-transform：创建转换视图" class="headerlink" title="3. views::transform：创建转换视图"></a>3. views::transform：创建转换视图</h3><p>基本格式：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">auto result = nums | views::transform(</span><br><span class="line">    [](int x) &#123;</span><br><span class="line">        return x * 2;</span><br><span class="line">    &#125;</span><br><span class="line">);</span><br></pre></td></tr></table></figure>
+
+<p>其中 <code>|</code> 是管道操作符，表示把左边的数据交给右边的视图处理。</p>
+<p>例如：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">nums = &#123;1, 2, 3&#125;;</span><br></pre></td></tr></table></figure>
+
+<p>访问视图时得到：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">2, 4, 6</span><br></pre></td></tr></table></figure>
+
+<p>注意：它不会立即创建一个新的 vector，而是采用<strong>惰性求值</strong>，访问元素时才执行转换。</p>
+<p>本题中：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">auto vprs = product | views::transform(</span><br><span class="line">    [this](int id) &#123;</span><br><span class="line">        return product_to_price.at(id);</span><br><span class="line">    &#125;</span><br><span class="line">);</span><br></pre></td></tr></table></figure>
+
+<p>就是把商品 ID 转换为商品价格。</p>
+<h3 id="4-inner-product：对应相乘并累加"><a href="#4-inner-product：对应相乘并累加" class="headerlink" title="4. inner_product：对应相乘并累加"></a>4. inner_product：对应相乘并累加</h3><p>基本格式：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">inner_product(</span><br><span class="line">    first1, last1,</span><br><span class="line">    first2,</span><br><span class="line">    init</span><br><span class="line">);</span><br></pre></td></tr></table></figure>
+
+<p>作用：两个序列对应位置相乘，再将结果累加。</p>
+<p>例如：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">prices = &#123;100, 200, 300&#125;;</span><br><span class="line">amount = &#123;2, 1, 3&#125;;</span><br></pre></td></tr></table></figure>
+
+<p>计算：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">100 × 2 + 200 × 1 + 300 × 3 = 1300</span><br></pre></td></tr></table></figure>
+
+<p>相当于：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">int sum = 0;</span><br><span class="line"></span><br><span class="line">for (int i = 0; i &lt; prices.size(); i++) &#123;</span><br><span class="line">    sum += prices[i] * amount[i];</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>本题使用 <code>0LL</code> 作为初始值，并让价格视图返回 <code>long long</code>，避免乘法过程中发生 int 溢出。</p>
+<h3 id="5-三目运算符：代替-if-else"><a href="#5-三目运算符：代替-if-else" class="headerlink" title="5. 三目运算符：代替 if-else"></a>5. 三目运算符：代替 if-else</h3><p>基本格式：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">条件 ? 条件成立的结果 : 条件不成立的结果;</span><br></pre></td></tr></table></figure>
+
+<p>例如：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">double disp = customers == 0</span><br><span class="line">            ? discount_factor</span><br><span class="line">            : 1.0;</span><br></pre></td></tr></table></figure>
+
+<p>相当于：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">double disp;</span><br><span class="line"></span><br><span class="line">if (customers == 0) &#123;</span><br><span class="line">    disp = discount_factor;</span><br><span class="line">&#125; else &#123;</span><br><span class="line">    disp = 1.0;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<hr>
+<p><strong>最后总结：</strong><br>这里我觉得最重要的是就是这个<br><strong>transform &#x3D; 遍历一组数据，对每个元素执行指定的转换操作，并将转换结果输出。</strong><br>它取代了普通的for循环，有两种写法：</p>
+<ol>
+<li><code>ranges::transform</code>：转换数据，并将结果写入目标位置。</li>
+<li><code>views::transform</code>：创建一个惰性转换视图，访问元素时才执行转换。</li>
+</ol>
+<p>举个例子假设有一个数组：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">vector&lt;int&gt; nums = &#123;1, 2, 3, 4, 5&#125;;</span><br></pre></td></tr></table></figure>
+<p>现在想把每个数字乘以 2。<br>传统写法：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">vector&lt;int&gt; result;</span><br><span class="line"></span><br><span class="line">for (int x : nums) &#123;</span><br><span class="line">    result.push_back(x * 2);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>结果：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">nums:   1  2  3  4  5</span><br><span class="line">result: 2  4  6  8  10</span><br></pre></td></tr></table></figure>
+
+<p>使用 <code>transform</code>：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">vector&lt;int&gt; result(nums.size());</span><br><span class="line"></span><br><span class="line">transform(</span><br><span class="line">    nums.begin(),</span><br><span class="line">    nums.end(),</span><br><span class="line">    result.begin(),</span><br><span class="line">    [](int x) &#123;</span><br><span class="line">        return x * 2;</span><br><span class="line">    &#125;</span><br><span class="line">);</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">transform(</span><br><span class="line">    first,</span><br><span class="line">    last,</span><br><span class="line">    result,</span><br><span class="line">    operation</span><br><span class="line">);</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>first</code></td>
+<td>原始数据的起始位置</td>
+</tr>
+<tr>
+<td><code>last</code></td>
+<td>原始数据的结束位置（不包含）</td>
+</tr>
+<tr>
+<td><code>result</code></td>
+<td>转换结果的存放位置</td>
+</tr>
+<tr>
+<td><code>operation</code></td>
+<td>具体的转换规则，通常是 Lambda</td>
+</tr>
+<tr>
+<td><strong>ranges::transform：C++20 写法</strong></td>
+<td></td>
+</tr>
+</tbody></table>
+<ul>
+<li><p>传统 <code>transform</code>：通常需要传入 <code>begin()</code> 和 <code>end()</code>。</p>
+</li>
+<li><p><code>ranges::transform</code>：可以直接传入容器，不需要手动写迭代器范围</p>
+</li>
+</ul>
+<p><strong>views::transform</strong> 原始数据没有变化，但你每次通过它观察数据时，看到的是转换后的结果。</p>
+
+        
+        <br />
+        <div id="comment-container">
+        </div>
+        <div id="disqus_thread"></div>
+        <div id="lv-container"></div>
+        <div class="giscus"></div>
+    </div>
+</div>
+
+    </div>
+</div>
+
+
+<footer class="footer">
+    <ul class="list-inline text-center">
+        
+        
+
+        
+
+        
+
+        
+
+        
+
+    </ul>
+    
+    
+        <p class="visit-stats" aria-label="全站访问统计">
+    <span class="visit-stat" title="由不蒜子提供的去重访客估算">
+        <span class="visit-stat-label">全站访客（估算）</span>
+        <strong id="busuanzi_value_site_uv" aria-live="polite">—</strong>
+    </span>
+    <span class="visit-stat">
+        <span class="visit-stat-label">全站浏览量</span>
+        <span><strong id="busuanzi_value_site_pv" aria-live="polite">—</strong> 次</span>
+    </span>
+</p>
+
+    
+    <p>Created By <a target="_blank" rel="noopener" href="https://hexo.io/">Hexo</a>  Theme <a target="_blank" rel="noopener" href="https://github.com/aircloud/hexo-theme-aircloud">AirCloud</a></p>
+</footer>
+
+
+
+
+</body>
+
+<script>
+    // We expose some of the variables needed by the front end
+    window.hexo_search_path = "search.json"
+    window.hexo_root = "/"
+    window.isPost = true
+</script>
+
+<script src="/js/index.js"></script>
+
+<script data-site-url="https://yuexihuanchen.github.io">
+    if (location.origin === new URL(document.currentScript.dataset.siteUrl).origin) {
+        const counter = document.createElement('script');
+        counter.src = 'https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js';
+        document.head.appendChild(counter);
+    }
+</script>
+
+
+
+
+
+
+</html>
