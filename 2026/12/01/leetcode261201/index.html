@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang=zh-CN>
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta property="og:description" content="">
+    <meta property="og:type" content="website">
+    <meta name="description" content="">
+    <meta name="keyword"  content="">
+    <link rel="shortcut icon" href="/img/favicon.ico">
+
+    <title>
+        
+        力扣 1201. 丑数 III：二分答案 + 容斥原理 - yuexihuachen
+        
+    </title>
+
+    <!-- Custom CSS -->
+    
+<link rel="stylesheet" href="/css/aircloud.css">
+
+    <link rel="stylesheet" href="/css/blog.css?v=20261127-6">
+    
+<link rel="stylesheet" href="/css/gitment.css">
+
+    <!--<link rel="stylesheet" href="https://imsun.github.io/gitment/style/default.css">-->
+    <link href="//at.alicdn.com/t/font_620856_28hi1hpxx24.css" rel="stylesheet" type="text/css">
+    <!-- ga & ba script hoook -->
+    <script></script>
+
+    
+
+
+
+
+
+
+
+
+
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+<body class="blog-site">
+
+<div class="site-nav-toggle" id="site-nav-toggle">
+    <button type="button" aria-label="导航菜单" aria-controls="nav-content" aria-expanded="false">
+        <span class="btn-bar"></span>
+        <span class="btn-bar"></span>
+        <span class="btn-bar"></span>
+    </button>
+</div>
+
+
+
+<div class="index-container">
+    
+    <div class="index-left">
+        
+<div class="nav" id="nav">
+    <div class="avatar-name">
+        <div class="avatar ">
+            <img src="/img/avatar.jpg" alt="yuexihuachen 的头像" />
+        </div>
+        <div class="name">
+            <i>yuexihuachen</i>
+        </div>
+    </div>
+    <div class="contents" id="nav-content">
+        <ul>
+            <li >
+                <a href="/" >
+                    <i class="iconfont icon-shouye1"></i>
+                    <span>首页</span>
+                </a>
+            </li>
+            <li >
+                <a href="/leetcode/" >
+                    <span>力扣每日一题</span>
+                </a>
+            </li>
+            <li >
+                <a href="/tags" >
+                    <i class="iconfont icon-biaoqian1"></i>
+                    <span>标签</span>
+                </a>
+            </li>
+            <li >
+                <a href="/archives" >
+                    <i class="iconfont icon-guidang2"></i>
+                    <span>归档</span>
+                </a>
+            </li>
+            <li>
+                <a target="_blank" rel="noopener" href="https://my-site-pink-iota.vercel.app/">
+                    <i class="iconfont icon-shoucang1" aria-hidden="true"></i>
+                    <span>数字花园</span>
+                </a>
+            </li>
+            <li >
+                <a href="/collect/" >
+                    <i class="iconfont icon-shoucang1"></i>
+                    <span>收藏</span>
+                </a>
+            </li>
+            <li >
+                <a href="/about/" >
+                    <i class="iconfont icon-guanyu2"></i>
+                    <span>关于</span>
+                </a>
+            </li>
+            
+            <li>
+                <button id="search" type="button">
+                    <i class="iconfont icon-sousuo1"></i>
+                    <span>搜索</span>
+                </button>
+            </li>
+            
+        </ul>
+    </div>
+    
+        <div id="toc" class="toc-article">
+    <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#1201-%E4%B8%91%E6%95%B0-III%EF%BC%9A%E4%BA%8C%E5%88%86%E7%AD%94%E6%A1%88-%E5%AE%B9%E6%96%A5%E5%8E%9F%E7%90%86"><span class="toc-text">1201. 丑数 III：二分答案 + 容斥原理</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E9%A2%98%E7%9B%AE%E6%8F%8F%E8%BF%B0"><span class="toc-text">一、题目描述</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E8%A7%A3%E9%A2%98%E6%80%9D%E8%B7%AF"><span class="toc-text">二、解题思路</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E4%BA%8C%E5%88%86%E7%AD%94%E6%A1%88%EF%BC%9A%E7%8C%9C%E7%AC%AC-n-%E4%B8%AA%E4%B8%91%E6%95%B0"><span class="toc-text">1. 二分答案：猜第 n 个丑数</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E5%AE%B9%E6%96%A5%E5%8E%9F%E7%90%86%EF%BC%9A%E7%BB%9F%E8%AE%A1-x-%E4%BB%A5%E5%86%85%E6%9C%89%E5%A4%9A%E5%B0%91%E4%B8%AA%E4%B8%91%E6%95%B0"><span class="toc-text">2. 容斥原理：统计 x 以内有多少个丑数</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-GCD-%E5%92%8C-LCM%EF%BC%9A%E8%AE%A1%E7%AE%97%E6%9C%80%E5%B0%8F%E5%85%AC%E5%80%8D%E6%95%B0"><span class="toc-text">3. GCD 和 LCM：计算最小公倍数</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E4%BB%A3%E7%A0%81%E5%AE%9E%E7%8E%B0"><span class="toc-text">三、代码实现</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E5%A4%8D%E6%9D%82%E5%BA%A6%E5%88%86%E6%9E%90"><span class="toc-text">四、复杂度分析</span></a></li></ol></li></ol>
+</div>
+    
+</div>
+
+
+<div class="search-field" id="search-field">
+    <div class="search-bg" id="search-bg"></div>
+    <div class="search-container">
+        <div class="search-input">
+            <span id="esc-search"> <i class="icon-fanhui iconfont"></i></span>
+            <input id="search-input" aria-label="搜索"/>
+            <span id="begin-search">搜索</span>
+        </div>
+        <div class="search-result-container" id="search-result-container">
+
+        </div>
+    </div>
+</div>
+
+        
+    </div>
+    
+    <div class="index-middle blog-content">
+        <!-- Main Content -->
+        
+
+
+<div class="post-container">
+    <div class="post-title">
+        力扣 1201. 丑数 III：二分答案 + 容斥原理
+    </div>
+
+    <div class="post-meta">
+        <span class="attr">发布于：<span>2026-12-01 10:25:31</span></span>
+        
+        <span class="attr">标签：/
+        
+        <a class="tag" href="/tags/#二分答案" title="二分答案">二分答案</a>
+        <span>/</span>
+        
+        <a class="tag" href="/tags/#容斥原理" title="容斥原理">容斥原理</a>
+        <span>/</span>
+        
+        </span>
+        
+        <span class="attr">本文浏览 <strong id="busuanzi_value_page_pv" aria-live="polite">—</strong> 次</span>
+        
+            <span class="attr"><a href="/leetcode/">力扣每日一题</a></span>
+        
+    </div>
+    <div class="post-content ">
+        <h1 id="1201-丑数-III：二分答案-容斥原理"><a href="#1201-丑数-III：二分答案-容斥原理" class="headerlink" title="1201. 丑数 III：二分答案 + 容斥原理"></a>1201. 丑数 III：二分答案 + 容斥原理</h1><p><a target="_blank" rel="noopener" href="https://leetcode.cn/problems/ugly-number-iii/">LeetCode 原题：1201. 丑数 III</a><br>今天的每日一题 只能说还可以，不是很难，<del>虽然我一开始也没想到</del>，我本来以为这个题类似归并排序的 那种，把每个数的前n个小的倍数放到一个优先对列中，不过这样有重复的，之后换成set 还是不行超时了。看到题解才恍然大悟，可以用二分和容斥原理来判断这个数前面有多少数比它小……</p>
+<h2 id="一、题目描述"><a href="#一、题目描述" class="headerlink" title="一、题目描述"></a>一、题目描述</h2><p>给定四个整数 <code>n</code>、<code>a</code>、<code>b</code>、<code>c</code>。</p>
+<p>如果一个正整数能够被 <code>a</code>、<code>b</code>、<code>c</code> 中的至少一个整除，那么它就是丑数。</p>
+<p>请返回第 <code>n</code> 个丑数。</p>
+<p><strong>示例：</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">输入：n = 3, a = 2, b = 3, c = 5</span><br><span class="line">输出：4</span><br><span class="line"></span><br><span class="line">丑数序列：</span><br><span class="line">2, 3, 4, 5, 6, 8, 9, 10...</span><br></pre></td></tr></table></figure>
+
+<h2 id="二、解题思路"><a href="#二、解题思路" class="headerlink" title="二、解题思路"></a>二、解题思路</h2><p>这道题的核心是：<strong>二分答案 + 容斥原理</strong>。</p>
+<p>可以把它想象成三个社团分别招收成员：</p>
+<ul>
+<li>A 社团：能被 a 整除的人。</li>
+<li>B 社团：能被 b 整除的人。</li>
+<li>C 社团：能被 c 整除的人。</li>
+</ul>
+<p>现在要统计三个社团一共招收了多少个不同的人。</p>
+<p>问题来了：一个人可能同时加入多个社团，如果直接把三个社团的人数相加，就会重复统计。</p>
+<p>这就是容斥原理要解决的问题。</p>
+<h3 id="1-二分答案：猜第-n-个丑数"><a href="#1-二分答案：猜第-n-个丑数" class="headerlink" title="1. 二分答案：猜第 n 个丑数"></a>1. 二分答案：猜第 n 个丑数</h3><p>我们不需要真的一个一个找丑数。</p>
+<p>可以直接猜一个数字 <code>x</code>，然后判断：</p>
+<p><strong>1 到 x 之间，至少有 n 个丑数吗？</strong></p>
+<ul>
+<li>如果有，说明答案不超过 x，缩小右边界。</li>
+<li>如果没有，说明 x 太小了，增大左边界。</li>
+</ul>
+<p>这个判断具有单调性，因此可以使用二分答案。</p>
+<h3 id="2-容斥原理：统计-x-以内有多少个丑数"><a href="#2-容斥原理：统计-x-以内有多少个丑数" class="headerlink" title="2. 容斥原理：统计 x 以内有多少个丑数"></a>2. 容斥原理：统计 x 以内有多少个丑数</h3><p>先分别统计：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">能被 a 整除的数量：x / a</span><br><span class="line">能被 b 整除的数量：x / b</span><br><span class="line">能被 c 整除的数量：x / c</span><br></pre></td></tr></table></figure>
+
+<p>但是，同一个数字可能同时被多个数整除。</p>
+<p>例如：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">a = 2, b = 3, c = 5</span><br><span class="line"></span><br><span class="line">数字 6：同时被 2 和 3 整除</span><br><span class="line">数字 10：同时被 2 和 5 整除</span><br><span class="line">数字 30：同时被 2、3、5 整除</span><br></pre></td></tr></table></figure>
+
+<p>因此，我们需要使用容斥原理：</p>
+<p><strong>第一步：三个集合分别相加。</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">A + B + C</span><br></pre></td></tr></table></figure>
+
+<p><strong>第二步：减去两两重复的部分。</strong></p>
+<p>两个数同时整除一个数字，说明这个数字是它们最小公倍数的倍数。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">A 与 B 的重复：x / lcm(a,b)</span><br><span class="line">A 与 C 的重复：x / lcm(a,c)</span><br><span class="line">B 与 C 的重复：x / lcm(b,c)</span><br></pre></td></tr></table></figure>
+
+<p><strong>第三步：加回三个集合共同重复的部分。</strong></p>
+<p>因为同时被三个数整除的数字，在第二步中被减去了三次，所以需要再加回来一次。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">A 与 B 与 C 的重复：x / lcm(a,b,c)</span><br></pre></td></tr></table></figure>
+
+<p>最终得到：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">丑数数量 =</span><br><span class="line">x/a + x/b + x/c</span><br><span class="line">- x/lcm(a,b)</span><br><span class="line">- x/lcm(a,c)</span><br><span class="line">- x/lcm(b,c)</span><br><span class="line">+ x/lcm(a,b,c)</span><br></pre></td></tr></table></figure>
+
+<p>可以记住这个规律：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">三个集合：</span><br><span class="line">先加三个单独集合</span><br><span class="line">再减三个两两交集</span><br><span class="line">最后加回三者交集</span><br></pre></td></tr></table></figure>
+
+<h3 id="3-GCD-和-LCM：计算最小公倍数"><a href="#3-GCD-和-LCM：计算最小公倍数" class="headerlink" title="3. GCD 和 LCM：计算最小公倍数"></a>3. GCD 和 LCM：计算最小公倍数</h3><p>两个数的最小公倍数：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">lcm(a,b) = a * b / gcd(a,b)</span><br></pre></td></tr></table></figure>
+
+<p>三个数的最小公倍数可以拆成两步：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">lcm(a,b,c) = lcm(lcm(a,b),c)</span><br></pre></td></tr></table></figure>
+
+<p>这样就能通过 GCD 计算出容斥原理需要的四个最小公倍数。</p>
+<h2 id="三、代码实现"><a href="#三、代码实现" class="headerlink" title="三、代码实现"></a>三、代码实现</h2><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">Solution</span> &#123;</span><br><span class="line"><span class="keyword">public</span>:</span><br><span class="line">    <span class="function"><span class="type">int</span> <span class="title">nthUglyNumber</span><span class="params">(<span class="type">int</span> n, <span class="type">int</span> a, <span class="type">int</span> b, <span class="type">int</span> c)</span> </span>&#123;</span><br><span class="line">        <span class="keyword">using</span> ll = <span class="type">long</span> <span class="type">long</span>;</span><br><span class="line"></span><br><span class="line">        <span class="comment">// 二分答案范围</span></span><br><span class="line">        ll l = <span class="number">1LL</span> * <span class="built_in">min</span>(&#123;a, b, c&#125;) + n - <span class="number">2</span>; <span class="comment">//1LL这个是为了防止爆int </span></span><br><span class="line">        ll r = <span class="number">1LL</span> * <span class="built_in">min</span>(&#123;a, b, c&#125;) * n;</span><br><span class="line"></span><br><span class="line">        <span class="comment">// 求最大公约数 GCD</span></span><br><span class="line">        std::function&lt;ll(ll, ll)&gt; gcd =</span><br><span class="line">            [&amp;](ll a, ll b) -&gt; ll &#123;</span><br><span class="line">                <span class="keyword">return</span> b ? <span class="built_in">gcd</span>(b, a % b) : a;</span><br><span class="line">            &#125;;</span><br><span class="line"></span><br><span class="line">        <span class="comment">// 预处理两两最小公倍数</span></span><br><span class="line">        ll lcm_ab = <span class="number">1LL</span> * a * b / <span class="built_in">gcd</span>(a, b);</span><br><span class="line">        ll lcm_ac = <span class="number">1LL</span> * a * c / <span class="built_in">gcd</span>(a, c);</span><br><span class="line">        ll lcm_bc = <span class="number">1LL</span> * b * c / <span class="built_in">gcd</span>(b, c);</span><br><span class="line"></span><br><span class="line">        <span class="comment">// 三个数的最小公倍数</span></span><br><span class="line">        ll lcm_abc = <span class="number">1LL</span> * lcm_ab * c / <span class="built_in">gcd</span>(lcm_ab, c);</span><br><span class="line"></span><br><span class="line">        <span class="comment">// 判断 1~x 中是否至少有 n 个丑数</span></span><br><span class="line">        <span class="keyword">auto</span> check = [&amp;](ll x) &#123;</span><br><span class="line">            ll nums = x / a + x / b + x / c</span><br><span class="line">                    - x / lcm_ab</span><br><span class="line">                    - x / lcm_ac</span><br><span class="line">                    - x / lcm_bc</span><br><span class="line">                    + x / lcm_abc;</span><br><span class="line"></span><br><span class="line">            <span class="keyword">return</span> nums &gt;= n;</span><br><span class="line">        &#125;;</span><br><span class="line"></span><br><span class="line">        <span class="comment">// 二分查找第 n 个丑数</span></span><br><span class="line">        <span class="keyword">while</span> (l &lt; r) &#123;</span><br><span class="line">            ll mid = l + (r - l) / <span class="number">2</span>;</span><br><span class="line"></span><br><span class="line">            <span class="keyword">if</span> (<span class="built_in">check</span>(mid))</span><br><span class="line">                r = mid;</span><br><span class="line">            <span class="keyword">else</span></span><br><span class="line">                l = mid + <span class="number">1</span>;</span><br><span class="line">        &#125;</span><br><span class="line"></span><br><span class="line">        <span class="keyword">return</span> l;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<h2 id="四、复杂度分析"><a href="#四、复杂度分析" class="headerlink" title="四、复杂度分析"></a>四、复杂度分析</h2><ul>
+<li>时间复杂度：O(log(min(a,b,c) * n) + log(max(a,b,c)))。二分过程中每次判断只需要 O(1)，GCD 使用欧几里得算法。</li>
+<li>空间复杂度：O(log(max(a,b,c)))，主要来自递归 GCD 的调用栈。</li>
+</ul>
+<p><strong>最后总结：</strong></p>
+<p>这道题最重要的不是枚举丑数，而是换一个角度：</p>
+<p><strong>不去找第 n 个丑数，而是猜一个数字 x，利用容斥原理快速统计 x 以内有多少个丑数，再通过二分不断缩小答案范围。</strong></p>
+<p>这也是二分答案的典型应用。</p>
+
+        
+        <br />
+        <div id="comment-container">
+        </div>
+        <div id="disqus_thread"></div>
+        <div id="lv-container"></div>
+        <div class="giscus"></div>
+    </div>
+</div>
+
+    </div>
+</div>
+
+
+<footer class="footer">
+    <ul class="list-inline text-center">
+        
+        
+
+        
+
+        
+
+        
+
+        
+
+    </ul>
+    
+    
+        <p class="visit-stats" aria-label="全站访问统计">
+    <span class="visit-stat" title="由不蒜子提供的去重访客估算">
+        <span class="visit-stat-label">全站访客（估算）</span>
+        <strong id="busuanzi_value_site_uv" aria-live="polite">—</strong>
+    </span>
+    <span class="visit-stat">
+        <span class="visit-stat-label">全站浏览量</span>
+        <span><strong id="busuanzi_value_site_pv" aria-live="polite">—</strong> 次</span>
+    </span>
+</p>
+
+    
+    <p>Created By <a target="_blank" rel="noopener" href="https://hexo.io/">Hexo</a>  Theme <a target="_blank" rel="noopener" href="https://github.com/aircloud/hexo-theme-aircloud">AirCloud</a></p>
+</footer>
+
+
+
+
+</body>
+
+<script>
+    // We expose some of the variables needed by the front end
+    window.hexo_search_path = "search.json"
+    window.hexo_root = "/"
+    window.isPost = true
+</script>
+
+<script src="/js/index.js"></script>
+
+<script data-site-url="https://yuexihuanchen.github.io">
+    if (location.origin === new URL(document.currentScript.dataset.siteUrl).origin) {
+        const counter = document.createElement('script');
+        counter.src = 'https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js';
+        document.head.appendChild(counter);
+    }
+</script>
+
+
+
+
+
+
+</html>
