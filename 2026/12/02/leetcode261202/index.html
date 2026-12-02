@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang=zh-CN>
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta property="og:description" content="">
+    <meta property="og:type" content="website">
+    <meta name="description" content="">
+    <meta name="keyword"  content="">
+    <link rel="shortcut icon" href="/img/favicon.ico">
+
+    <title>
+        
+        力扣 1202. 交换字符串中的元素 - yuexihuachen
+        
+    </title>
+
+    <!-- Custom CSS -->
+    
+<link rel="stylesheet" href="/css/aircloud.css">
+
+    <link rel="stylesheet" href="/css/blog.css?v=20261127-6">
+    
+<link rel="stylesheet" href="/css/gitment.css">
+
+    <!--<link rel="stylesheet" href="https://imsun.github.io/gitment/style/default.css">-->
+    <link href="//at.alicdn.com/t/font_620856_28hi1hpxx24.css" rel="stylesheet" type="text/css">
+    <!-- ga & ba script hoook -->
+    <script></script>
+
+    
+
+
+
+
+
+
+
+
+
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+<body class="blog-site">
+
+<div class="site-nav-toggle" id="site-nav-toggle">
+    <button type="button" aria-label="导航菜单" aria-controls="nav-content" aria-expanded="false">
+        <span class="btn-bar"></span>
+        <span class="btn-bar"></span>
+        <span class="btn-bar"></span>
+    </button>
+</div>
+
+
+
+<div class="index-container">
+    
+    <div class="index-left">
+        
+<div class="nav" id="nav">
+    <div class="avatar-name">
+        <div class="avatar ">
+            <img src="/img/avatar.jpg" alt="yuexihuachen 的头像" />
+        </div>
+        <div class="name">
+            <i>yuexihuachen</i>
+        </div>
+    </div>
+    <div class="contents" id="nav-content">
+        <ul>
+            <li >
+                <a href="/" >
+                    <i class="iconfont icon-shouye1"></i>
+                    <span>首页</span>
+                </a>
+            </li>
+            <li >
+                <a href="/leetcode/" >
+                    <span>力扣每日一题</span>
+                </a>
+            </li>
+            <li >
+                <a href="/tags" >
+                    <i class="iconfont icon-biaoqian1"></i>
+                    <span>标签</span>
+                </a>
+            </li>
+            <li >
+                <a href="/archives" >
+                    <i class="iconfont icon-guidang2"></i>
+                    <span>归档</span>
+                </a>
+            </li>
+            <li>
+                <a target="_blank" rel="noopener" href="https://my-site-pink-iota.vercel.app/">
+                    <i class="iconfont icon-shoucang1" aria-hidden="true"></i>
+                    <span>数字花园</span>
+                </a>
+            </li>
+            <li >
+                <a href="/collect/" >
+                    <i class="iconfont icon-shoucang1"></i>
+                    <span>收藏</span>
+                </a>
+            </li>
+            <li >
+                <a href="/about/" >
+                    <i class="iconfont icon-guanyu2"></i>
+                    <span>关于</span>
+                </a>
+            </li>
+            
+            <li>
+                <button id="search" type="button">
+                    <i class="iconfont icon-sousuo1"></i>
+                    <span>搜索</span>
+                </button>
+            </li>
+            
+        </ul>
+    </div>
+    
+        <div id="toc" class="toc-article">
+    <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#1202-%E4%BA%A4%E6%8D%A2%E5%AD%97%E7%AC%A6%E4%B8%B2%E4%B8%AD%E7%9A%84%E5%85%83%E7%B4%A0"><span class="toc-text">1202. 交换字符串中的元素</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E9%A2%98%E7%9B%AE%E6%8F%8F%E8%BF%B0"><span class="toc-text">一、题目描述</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E6%A0%B8%E5%BF%83%E6%80%9D%E8%B7%AF%EF%BC%9A%E8%BF%9E%E9%80%9A%E5%88%86%E9%87%8F-%E6%8E%92%E5%BA%8F"><span class="toc-text">二、核心思路：连通分量 + 排序</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E6%96%B9%E6%B3%95%E4%B8%80%EF%BC%9ADFS-%E6%B7%B1%E5%BA%A6%E4%BC%98%E5%85%88%E6%90%9C%E7%B4%A2"><span class="toc-text">三、方法一：DFS 深度优先搜索</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E5%BB%BA%E7%AB%8B%E6%97%A0%E5%90%91%E5%9B%BE"><span class="toc-text">1. 建立无向图</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E4%BD%BF%E7%94%A8-DFS-%E6%89%BE%E5%88%B0%E4%B8%80%E4%B8%AA%E5%AE%8C%E6%95%B4%E7%9A%84%E8%BF%9E%E9%80%9A%E5%88%86%E9%87%8F"><span class="toc-text">2. 使用 DFS 找到一个完整的连通分量</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BD%BF%E7%94%A8-int8-t%EF%BC%9F"><span class="toc-text">3. 为什么使用 int8_t？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-%E5%A4%84%E7%90%86%E6%AF%8F%E4%B8%AA%E8%BF%9E%E9%80%9A%E5%88%86%E9%87%8F"><span class="toc-text">4. 处理每个连通分量</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-DFS-%E5%AE%8C%E6%95%B4%E4%BB%A3%E7%A0%81"><span class="toc-text">5. DFS 完整代码</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E6%96%B9%E6%B3%95%E4%BA%8C%EF%BC%9A%E5%B9%B6%E6%9F%A5%E9%9B%86%EF%BC%88Union-Find%EF%BC%89"><span class="toc-text">四、方法二：并查集（Union Find）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E5%88%9D%E5%A7%8B%E5%8C%96%E5%B9%B6%E6%9F%A5%E9%9B%86"><span class="toc-text">1. 初始化并查集</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-find%EF%BC%9A%E6%9F%A5%E6%89%BE%E6%89%80%E5%B1%9E%E5%B0%8F%E7%BB%84"><span class="toc-text">2. find：查找所属小组</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E5%90%88%E5%B9%B6%E4%B8%A4%E4%B8%AA%E9%9B%86%E5%90%88"><span class="toc-text">3. 合并两个集合</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-%E6%8C%89%E7%85%A7%E6%A0%B9%E8%8A%82%E7%82%B9%E5%88%86%E7%BB%84"><span class="toc-text">4. 按照根节点分组</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-%E6%8E%92%E5%BA%8F%E5%B9%B6%E9%87%8D%E6%96%B0%E5%88%86%E9%85%8D%E5%AD%97%E7%AC%A6"><span class="toc-text">5. 排序并重新分配字符</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-%E5%B9%B6%E6%9F%A5%E9%9B%86%E5%AE%8C%E6%95%B4%E4%BB%A3%E7%A0%81"><span class="toc-text">6. 并查集完整代码</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E4%B8%A4%E7%A7%8D%E6%96%B9%E6%B3%95%E7%9A%84%E5%8C%BA%E5%88%AB"><span class="toc-text">五、两种方法的区别</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E3%80%81%E6%B6%89%E5%8F%8A%E7%9A%84-C-%E6%96%B0%E8%AF%AD%E6%B3%95"><span class="toc-text">六、涉及的 C++ 新语法</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-Lambda-%E8%A1%A8%E8%BE%BE%E5%BC%8F"><span class="toc-text">1. Lambda 表达式</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-C-23-%E9%80%92%E5%BD%92-Lambda%EF%BC%9Athis-auto"><span class="toc-text">2. C++23 递归 Lambda：this auto&amp;&amp;</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-ranges-sort"><span class="toc-text">3. ranges::sort</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-%E8%8C%83%E5%9B%B4-for-%E5%BE%AA%E7%8E%AF"><span class="toc-text">4. 范围 for 循环</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-emplace-back"><span class="toc-text">5. emplace_back</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%83%E3%80%81%E5%A4%8D%E6%9D%82%E5%BA%A6%E5%88%86%E6%9E%90"><span class="toc-text">七、复杂度分析</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AB%E3%80%81%E6%9C%80%E5%90%8E%E6%80%BB%E7%BB%93"><span class="toc-text">八、最后总结</span></a></li></ol></li></ol>
+</div>
+    
+</div>
+
+
+<div class="search-field" id="search-field">
+    <div class="search-bg" id="search-bg"></div>
+    <div class="search-container">
+        <div class="search-input">
+            <span id="esc-search"> <i class="icon-fanhui iconfont"></i></span>
+            <input id="search-input" aria-label="搜索"/>
+            <span id="begin-search">搜索</span>
+        </div>
+        <div class="search-result-container" id="search-result-container">
+
+        </div>
+    </div>
+</div>
+
+        
+    </div>
+    
+    <div class="index-middle blog-content">
+        <!-- Main Content -->
+        
+
+
+<div class="post-container">
+    <div class="post-title">
+        力扣 1202. 交换字符串中的元素
+    </div>
+
+    <div class="post-meta">
+        <span class="attr">发布于：<span>2026-12-02 15:03:52</span></span>
+        
+        <span class="attr">标签：/
+        
+        <a class="tag" href="/tags/#排序" title="排序">排序</a>
+        <span>/</span>
+        
+        <a class="tag" href="/tags/#连通分量" title="连通分量">连通分量</a>
+        <span>/</span>
+        
+        <a class="tag" href="/tags/#深度优先搜索" title="深度优先搜索">深度优先搜索</a>
+        <span>/</span>
+        
+        <a class="tag" href="/tags/#并查集" title="并查集">并查集</a>
+        <span>/</span>
+        
+        </span>
+        
+        <span class="attr">本文浏览 <strong id="busuanzi_value_page_pv" aria-live="polite">—</strong> 次</span>
+        
+            <span class="attr"><a href="/leetcode/">力扣每日一题</a></span>
+        
+    </div>
+    <div class="post-content ">
+        <h1 id="1202-交换字符串中的元素"><a href="#1202-交换字符串中的元素" class="headerlink" title="1202. 交换字符串中的元素"></a>1202. 交换字符串中的元素</h1><p><a target="_blank" rel="noopener" href="https://leetcode.cn/problems/smallest-string-with-swaps/">LeetCode 原题：1202. 交换字符串中的元素</a></p>
+<h2 id="一、题目描述"><a href="#一、题目描述" class="headerlink" title="一、题目描述"></a>一、题目描述</h2><p>给你一个字符串 <code>s</code>，以及一个二维数组 <code>pairs</code>。</p>
+<p>其中 <code>pairs[i] = [a, b]</code> 表示可以交换字符串中下标 <code>a</code> 和 <code>b</code> 位置的字符。</p>
+<p>你可以任意多次进行这些交换操作，最终返回能够得到的<strong>字典序最小的字符串</strong>。</p>
+<p><strong>示例：</strong></p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">输入：</span><br><span class="line">s = <span class="string">&quot;dcab&quot;</span></span><br><span class="line">pairs = [[<span class="number">0</span>,<span class="number">3</span>],[<span class="number">1</span>,<span class="number">2</span>]]</span><br><span class="line"></span><br><span class="line">输出：</span><br><span class="line"><span class="string">&quot;bacd&quot;</span></span><br></pre></td></tr></table></figure>
+
+<h2 id="二、核心思路：连通分量-排序"><a href="#二、核心思路：连通分量-排序" class="headerlink" title="二、核心思路：连通分量 + 排序"></a>二、核心思路：连通分量 + 排序</h2><p>这道题的关键不是研究如何交换字符，而是：</p>
+<p><strong>找到哪些位置之间可以通过若干次交换互相到达。</strong></p>
+<p>可以把每个下标看成一个人，<code>pairs</code> 中的每一对下标表示这两个人可以互相交换手里的字符。</p>
+<p>如果 A 能和 B 交换，B 又能和 C 交换，那么 A、B、C 就属于同一个小组。</p>
+<p>同一个小组内的字符，可以通过多次交换任意调整位置；不同小组之间无法交换。</p>
+<p>因此，我们只需要三步：</p>
+<ol>
+<li>找出所有连通分量，也就是每个可以互相交换的小组。</li>
+<li>将每个小组的下标排序，同时将小组内的字符排序。</li>
+<li>把最小的字符放到最小的下标，依次填回原字符串。</li>
+</ol>
+<p><strong>为什么这样一定最优？</strong></p>
+<p>因为字典序比较是从左往右比较的。对于一个连通分量，最小的下标应该放最小的字符，第二小的下标放第二小的字符，以此类推。</p>
+<p>例如：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">原字符串： d  c  a  b</span><br><span class="line">下标：     0  1  2  3</span><br><span class="line"></span><br><span class="line">可以交换：</span><br><span class="line">0 -------- 3</span><br><span class="line">1 -------- 2</span><br><span class="line"></span><br><span class="line">连通分量：</span><br><span class="line">第一组：&#123;0, 3&#125;</span><br><span class="line">第二组：&#123;1, 2&#125;</span><br></pre></td></tr></table></figure>
+
+<p>分别处理：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">第一组：</span><br><span class="line">下标：   0  3</span><br><span class="line">字符：   d  b</span><br><span class="line">排序：   b  d</span><br><span class="line"></span><br><span class="line">第二组：</span><br><span class="line">下标：   1  2</span><br><span class="line">字符：   c  a</span><br><span class="line">排序：   a  c</span><br></pre></td></tr></table></figure>
+
+<p>重新填回：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">下标：   0  1  2  3</span><br><span class="line">字符：   b  a  c  d</span><br><span class="line"></span><br><span class="line">结果：  &quot;bacd&quot;</span><br></pre></td></tr></table></figure>
+
+<p>接下来介绍两种找连通分量的方法。</p>
+<hr>
+<h2 id="三、方法一：DFS-深度优先搜索"><a href="#三、方法一：DFS-深度优先搜索" class="headerlink" title="三、方法一：DFS 深度优先搜索"></a>三、方法一：DFS 深度优先搜索</h2><h3 id="1-建立无向图"><a href="#1-建立无向图" class="headerlink" title="1. 建立无向图"></a>1. 建立无向图</h3><p>既然每一对下标都可以交换，那么可以把它们看成图中的一条无向边。</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">vector&lt;vector&lt;<span class="type">int</span>&gt;&gt; <span class="built_in">g</span>(n);</span><br><span class="line"></span><br><span class="line"><span class="keyword">for</span> (<span class="keyword">auto</span>&amp; p : pairs) &#123;</span><br><span class="line">    g[p[<span class="number">0</span>]].<span class="built_in">push_back</span>(p[<span class="number">1</span>]);</span><br><span class="line">    g[p[<span class="number">1</span>]].<span class="built_in">push_back</span>(p[<span class="number">0</span>]);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>例如：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">pairs = &#123;&#123;<span class="number">0</span>,<span class="number">3</span>&#125;, &#123;<span class="number">1</span>,<span class="number">2</span>&#125;, &#123;<span class="number">0</span>,<span class="number">2</span>&#125;&#125;;</span><br></pre></td></tr></table></figure>
+
+<p>建立的图：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">0 -------- 3</span><br><span class="line">|</span><br><span class="line">|</span><br><span class="line">2 -------- 1</span><br></pre></td></tr></table></figure>
+
+<p>因为可以任意多次交换，所以只要两个位置在同一个连通分量中，就可以调整它们之间的字符。</p>
+<h3 id="2-使用-DFS-找到一个完整的连通分量"><a href="#2-使用-DFS-找到一个完整的连通分量" class="headerlink" title="2. 使用 DFS 找到一个完整的连通分量"></a>2. 使用 DFS 找到一个完整的连通分量</h3><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="function">vector&lt;<span class="type">int8_t</span>&gt; <span class="title">vis</span><span class="params">(n)</span></span>;</span><br><span class="line">vector&lt;<span class="type">int</span>&gt; idx;</span><br><span class="line"></span><br><span class="line"><span class="keyword">auto</span> dfs = [&amp;](<span class="keyword">this</span> <span class="keyword">auto</span>&amp;&amp; dfs, <span class="type">int</span> x) -&gt; <span class="type">void</span> &#123;</span><br><span class="line">    vis[x] = <span class="literal">true</span>;</span><br><span class="line">    idx.<span class="built_in">push_back</span>(x);</span><br><span class="line"></span><br><span class="line">    <span class="keyword">for</span> (<span class="keyword">auto</span>&amp; v : g[x]) &#123;</span><br><span class="line">        <span class="keyword">if</span> (vis[v]) <span class="keyword">continue</span>;</span><br><span class="line">        <span class="built_in">dfs</span>(v);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<p>这里做两件事：</p>
+<ul>
+<li><code>vis[x] = true</code>：标记当前节点已经访问。</li>
+<li><code>idx.push_back(x)</code>：记录当前连通分量中的下标。</li>
+</ul>
+<p>然后遍历当前节点的所有邻居，继续 DFS。</p>
+<p>当 DFS 结束时，<code>idx</code> 就保存了当前连通分量的所有下标。</p>
+<h3 id="3-为什么使用-int8-t？"><a href="#3-为什么使用-int8-t？" class="headerlink" title="3. 为什么使用 int8_t？"></a>3. 为什么使用 int8_t？</h3><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="function">vector&lt;<span class="type">int8_t</span>&gt; <span class="title">vis</span><span class="params">(n)</span></span>;</span><br></pre></td></tr></table></figure>
+
+<p><code>int8_t</code> 是一个固定为 8 位的整数类型，占用 1 字节。</p>
+<p>这里用它的 <code>0</code> 和 <code>1</code> 表示：</p>
+<ul>
+<li><code>0</code>：没有访问。</li>
+<li><code>1</code>：已经访问。</li>
+</ul>
+<p>也可以使用：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="function">vector&lt;<span class="type">char</span>&gt; <span class="title">vis</span><span class="params">(n, <span class="number">0</span>)</span></span>;</span><br></pre></td></tr></table></figure>
+
+<p>这里不使用 <code>vector&lt;bool&gt;</code>，是因为 <code>vector&lt;bool&gt;</code> 有特殊的位压缩实现，并不是普通的布尔数组。</p>
+<h3 id="4-处理每个连通分量"><a href="#4-处理每个连通分量" class="headerlink" title="4. 处理每个连通分量"></a>4. 处理每个连通分量</h3><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">for</span> (<span class="type">int</span> start = <span class="number">0</span>; start &lt; n; start++) &#123;</span><br><span class="line">    <span class="keyword">if</span> (vis[start]) <span class="keyword">continue</span>;</span><br><span class="line"></span><br><span class="line">    idx.<span class="built_in">clear</span>();</span><br><span class="line">    <span class="built_in">dfs</span>(start);</span><br><span class="line"></span><br><span class="line">    ranges::<span class="built_in">sort</span>(idx);</span><br><span class="line"></span><br><span class="line">    string t;</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> i : idx) &#123;</span><br><span class="line">        t += s[i];</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    ranges::<span class="built_in">sort</span>(t);</span><br><span class="line"></span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; idx.<span class="built_in">size</span>(); i++) &#123;</span><br><span class="line">        s[idx[i]] = t[i];</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>这是整个算法最关键的部分。</p>
+<p><strong>第一步：找到连通分量</strong></p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">idx.<span class="built_in">clear</span>();</span><br><span class="line"><span class="built_in">dfs</span>(start);</span><br></pre></td></tr></table></figure>
+
+<p>清空上一次的下标，然后从当前未访问节点开始 DFS。</p>
+<p><strong>第二步：下标排序</strong></p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ranges::<span class="built_in">sort</span>(idx);</span><br></pre></td></tr></table></figure>
+
+<p>保证下标从小到大排列。</p>
+<p>例如：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">idx = [3, 0, 2, 1]</span><br><span class="line"></span><br><span class="line">排序后：</span><br><span class="line"></span><br><span class="line">idx = [0, 1, 2, 3]</span><br></pre></td></tr></table></figure>
+
+<p><strong>第三步：提取字符并排序</strong></p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">string t;</span><br><span class="line"></span><br><span class="line"><span class="keyword">for</span> (<span class="type">int</span> i : idx) &#123;</span><br><span class="line">    t += s[i];</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">ranges::<span class="built_in">sort</span>(t);</span><br></pre></td></tr></table></figure>
+
+<p>例如：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">原字符：d c a b</span><br><span class="line">排序后：a b c d</span><br></pre></td></tr></table></figure>
+
+<p><strong>第四步：重新分配字符</strong></p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; idx.<span class="built_in">size</span>(); i++) &#123;</span><br><span class="line">    s[idx[i]] = t[i];</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>最小下标放最小字符，第二小下标放第二小字符。</p>
+<p>至此，一个连通分量处理完成。</p>
+<h3 id="5-DFS-完整代码"><a href="#5-DFS-完整代码" class="headerlink" title="5. DFS 完整代码"></a>5. DFS 完整代码</h3><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">Solution</span> &#123;</span><br><span class="line"><span class="keyword">public</span>:</span><br><span class="line">    <span class="function">string <span class="title">smallestStringWithSwaps</span><span class="params">(string s, vector&lt;vector&lt;<span class="type">int</span>&gt;&gt;&amp; pairs)</span> </span>&#123;</span><br><span class="line">        <span class="type">int</span> n = s.<span class="built_in">size</span>();</span><br><span class="line"></span><br><span class="line">        <span class="comment">// 1. 建立无向图</span></span><br><span class="line">        vector&lt;vector&lt;<span class="type">int</span>&gt;&gt; <span class="built_in">g</span>(n);</span><br><span class="line"></span><br><span class="line">        <span class="keyword">for</span> (<span class="keyword">auto</span>&amp; p : pairs) &#123;</span><br><span class="line">            g[p[<span class="number">0</span>]].<span class="built_in">push_back</span>(p[<span class="number">1</span>]);</span><br><span class="line">            g[p[<span class="number">1</span>]].<span class="built_in">push_back</span>(p[<span class="number">0</span>]);</span><br><span class="line">        &#125;</span><br><span class="line"></span><br><span class="line">        <span class="function">vector&lt;<span class="type">int8_t</span>&gt; <span class="title">vis</span><span class="params">(n)</span></span>;</span><br><span class="line">        vector&lt;<span class="type">int</span>&gt; idx;</span><br><span class="line"></span><br><span class="line">        <span class="comment">// 2. DFS 找连通分量</span></span><br><span class="line">        <span class="keyword">auto</span> dfs = [&amp;](<span class="keyword">this</span> <span class="keyword">auto</span>&amp;&amp; dfs, <span class="type">int</span> x) -&gt; <span class="type">void</span> &#123;</span><br><span class="line">            vis[x] = <span class="literal">true</span>;</span><br><span class="line">            idx.<span class="built_in">push_back</span>(x);</span><br><span class="line"></span><br><span class="line">            <span class="keyword">for</span> (<span class="keyword">auto</span>&amp; v : g[x]) &#123;</span><br><span class="line">                <span class="keyword">if</span> (vis[v]) <span class="keyword">continue</span>;</span><br><span class="line">                <span class="built_in">dfs</span>(v);</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;;</span><br><span class="line"></span><br><span class="line">        <span class="comment">// 3. 处理每个连通分量</span></span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> start = <span class="number">0</span>; start &lt; n; start++) &#123;</span><br><span class="line">            <span class="keyword">if</span> (vis[start]) <span class="keyword">continue</span>;</span><br><span class="line"></span><br><span class="line">            idx.<span class="built_in">clear</span>();</span><br><span class="line">            <span class="built_in">dfs</span>(start);</span><br><span class="line"></span><br><span class="line">            <span class="comment">// 下标排序</span></span><br><span class="line">            ranges::<span class="built_in">sort</span>(idx);</span><br><span class="line"></span><br><span class="line">            <span class="comment">// 提取字符</span></span><br><span class="line">            string t;</span><br><span class="line">            <span class="keyword">for</span> (<span class="type">int</span> i : idx) &#123;</span><br><span class="line">                t += s[i];</span><br><span class="line">            &#125;</span><br><span class="line"></span><br><span class="line">            <span class="comment">// 字符排序</span></span><br><span class="line">            ranges::<span class="built_in">sort</span>(t);</span><br><span class="line"></span><br><span class="line">            <span class="comment">// 重新分配</span></span><br><span class="line">            <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; idx.<span class="built_in">size</span>(); i++) &#123;</span><br><span class="line">                s[idx[i]] = t[i];</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;</span><br><span class="line"></span><br><span class="line">        <span class="keyword">return</span> s;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="四、方法二：并查集（Union-Find）"><a href="#四、方法二：并查集（Union-Find）" class="headerlink" title="四、方法二：并查集（Union Find）"></a>四、方法二：并查集（Union Find）</h2><p>DFS 是通过图的遍历找到连通分量。</p>
+<p>并查集则是专门用来解决<strong>元素之间的连通关系</strong>的数据结构。</p>
+<p>可以把它想象成给每个人分配一个家庭编号。</p>
+<p>如果两个人可以交换，就把他们所在的家庭合并。</p>
+<p>最终，家庭编号相同的人，就属于同一个连通分量。</p>
+<h3 id="1-初始化并查集"><a href="#1-初始化并查集" class="headerlink" title="1. 初始化并查集"></a>1. 初始化并查集</h3><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="function">vector&lt;<span class="type">int</span>&gt; <span class="title">fa</span><span class="params">(n)</span></span>;</span><br><span class="line">ranges::<span class="built_in">iota</span>(fa, <span class="number">0</span>);</span><br></pre></td></tr></table></figure>
+
+<p><code>fa</code> 表示每个节点的父节点。</p>
+<p>初始化后：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">节点：  0  1  2  3</span><br><span class="line">父节点：0  1  2  3</span><br></pre></td></tr></table></figure>
+
+<p>每个节点一开始都是自己的父节点，也就是每个人都是独立的小组。</p>
+<p>这里的 <code>ranges::iota(fa, 0)</code> 是 C++23 的范围算法，将容器依次填充为：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">0, 1, 2, 3, ..., n-1</span><br></pre></td></tr></table></figure>
+
+<p>如果想兼容 C++20，可以使用：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">iota</span>(fa.<span class="built_in">begin</span>(), fa.<span class="built_in">end</span>(), <span class="number">0</span>);</span><br></pre></td></tr></table></figure>
+
+<h3 id="2-find：查找所属小组"><a href="#2-find：查找所属小组" class="headerlink" title="2. find：查找所属小组"></a>2. find：查找所属小组</h3><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">auto</span> find = [&amp;](<span class="keyword">this</span> <span class="keyword">auto</span>&amp;&amp; find, <span class="type">int</span> x) -&gt; <span class="type">int</span> &#123;</span><br><span class="line">    <span class="keyword">if</span> (fa[x] != x) &#123;</span><br><span class="line">        fa[x] = <span class="built_in">find</span>(fa[x]);</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> fa[x];</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<p><code>find(x)</code> 的作用是找到节点 x 所属集合的根节点。</p>
+<p>例如：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">0 -&gt; 1 -&gt; 2</span><br></pre></td></tr></table></figure>
+
+<p>那么：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">find</span>(<span class="number">0</span>) = <span class="number">2</span>;</span><br></pre></td></tr></table></figure>
+
+<p>因为 2 是这棵树的根节点。</p>
+<p>这里还使用了一个优化：<strong>路径压缩</strong>。</p>
+<p>第一次查找：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">0 -&gt; 1 -&gt; 2</span><br></pre></td></tr></table></figure>
+
+<p>查找结束后，直接让 0 指向根节点：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">0 ----&gt; 2</span><br><span class="line">1 ----&gt; 2</span><br></pre></td></tr></table></figure>
+
+<p>以后再查找 0，就不需要经过中间节点了。</p>
+<h3 id="3-合并两个集合"><a href="#3-合并两个集合" class="headerlink" title="3. 合并两个集合"></a>3. 合并两个集合</h3><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">for</span> (<span class="keyword">auto</span>&amp; p : pairs) &#123;</span><br><span class="line">    fa[<span class="built_in">find</span>(p[<span class="number">0</span>])] = <span class="built_in">find</span>(p[<span class="number">1</span>]);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>例如：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">pairs = &#123;&#123;<span class="number">0</span>,<span class="number">3</span>&#125;, &#123;<span class="number">1</span>,<span class="number">2</span>&#125;, &#123;<span class="number">0</span>,<span class="number">2</span>&#125;&#125;;</span><br></pre></td></tr></table></figure>
+
+<p>逐步合并：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line">初始：</span><br><span class="line"></span><br><span class="line">0   1   2   3</span><br><span class="line"></span><br><span class="line">合并 0 和 3：</span><br><span class="line"></span><br><span class="line">0 -&gt; 3</span><br><span class="line">1   2</span><br><span class="line"></span><br><span class="line">合并 1 和 2：</span><br><span class="line"></span><br><span class="line">0 -&gt; 3</span><br><span class="line">1 -&gt; 2</span><br><span class="line"></span><br><span class="line">合并 0 和 2：</span><br><span class="line"></span><br><span class="line">两个集合合并到一起</span><br></pre></td></tr></table></figure>
+
+<p>最终，四个节点属于同一个集合。</p>
+<p>注意：并查集不关心具体的交换顺序，只关心两个位置最终是否属于同一个集合。</p>
+<h3 id="4-按照根节点分组"><a href="#4-按照根节点分组" class="headerlink" title="4. 按照根节点分组"></a>4. 按照根节点分组</h3><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">vector&lt;vector&lt;<span class="type">int</span>&gt;&gt; <span class="built_in">idx_groups</span>(n);</span><br><span class="line"></span><br><span class="line"><span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; n; i++) &#123;</span><br><span class="line">    idx_groups[<span class="built_in">find</span>(i)].<span class="built_in">emplace_back</span>(i);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>这里创建一个二维数组：</p>
+<p><code>idx_groups[root]</code> 保存根节点为 <code>root</code> 的所有下标。</p>
+<p>例如：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">idx_groups[0] = [0, 3]</span><br><span class="line">idx_groups[1] = [1, 2]</span><br></pre></td></tr></table></figure>
+
+<p>这样就把所有连通分量分好了。</p>
+<p>注意：这里的 <code>i</code> 是从小到大遍历的，因此每个组内的下标天然就是升序，不需要再排序。</p>
+<h3 id="5-排序并重新分配字符"><a href="#5-排序并重新分配字符" class="headerlink" title="5. 排序并重新分配字符"></a>5. 排序并重新分配字符</h3><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">for</span> (<span class="keyword">auto</span>&amp; id : idx_groups) &#123;</span><br><span class="line">    string t;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> i : id) &#123;</span><br><span class="line">        t += s[i];</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    ranges::<span class="built_in">sort</span>(t);</span><br><span class="line"></span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; t.<span class="built_in">size</span>(); i++) &#123;</span><br><span class="line">        s[id[i]] = t[i];</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>这一部分和 DFS 完全一样：</p>
+<ol>
+<li>提取当前组的字符。</li>
+<li>对字符排序。</li>
+<li>按照下标顺序重新放回字符串。</li>
+</ol>
+<h3 id="6-并查集完整代码"><a href="#6-并查集完整代码" class="headerlink" title="6. 并查集完整代码"></a>6. 并查集完整代码</h3><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">Solution</span> &#123;</span><br><span class="line"><span class="keyword">public</span>:</span><br><span class="line">    <span class="function">string <span class="title">smallestStringWithSwaps</span><span class="params">(string s, vector&lt;vector&lt;<span class="type">int</span>&gt;&gt;&amp; pairs)</span> </span>&#123;</span><br><span class="line">        <span class="type">const</span> <span class="type">int</span> n = s.<span class="built_in">size</span>();</span><br><span class="line"></span><br><span class="line">        <span class="comment">// 1. 初始化并查集</span></span><br><span class="line">        <span class="function">vector&lt;<span class="type">int</span>&gt; <span class="title">fa</span><span class="params">(n)</span></span>;</span><br><span class="line">        ranges::<span class="built_in">iota</span>(fa, <span class="number">0</span>);</span><br><span class="line"></span><br><span class="line">        <span class="comment">// 2. 查找根节点 + 路径压缩</span></span><br><span class="line">        <span class="keyword">auto</span> find = [&amp;](<span class="keyword">this</span> <span class="keyword">auto</span>&amp;&amp; find, <span class="type">int</span> x) -&gt; <span class="type">int</span> &#123;</span><br><span class="line">            <span class="keyword">if</span> (fa[x] != x) &#123;</span><br><span class="line">                fa[x] = <span class="built_in">find</span>(fa[x]);</span><br><span class="line">            &#125;</span><br><span class="line">            <span class="keyword">return</span> fa[x];</span><br><span class="line">        &#125;;</span><br><span class="line"></span><br><span class="line">        <span class="comment">// 3. 合并可以交换的位置</span></span><br><span class="line">        <span class="keyword">for</span> (<span class="keyword">auto</span>&amp; p : pairs) &#123;</span><br><span class="line">            fa[<span class="built_in">find</span>(p[<span class="number">0</span>])] = <span class="built_in">find</span>(p[<span class="number">1</span>]);</span><br><span class="line">        &#125;</span><br><span class="line"></span><br><span class="line">        <span class="comment">// 4. 按照根节点分组</span></span><br><span class="line">        vector&lt;vector&lt;<span class="type">int</span>&gt;&gt; <span class="built_in">idx_groups</span>(n);</span><br><span class="line"></span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; n; i++) &#123;</span><br><span class="line">            idx_groups[<span class="built_in">find</span>(i)].<span class="built_in">emplace_back</span>(i);</span><br><span class="line">        &#125;</span><br><span class="line"></span><br><span class="line">        <span class="comment">// 5. 每个连通分量分别排序</span></span><br><span class="line">        <span class="keyword">for</span> (<span class="keyword">auto</span>&amp; id : idx_groups) &#123;</span><br><span class="line">            string t;</span><br><span class="line"></span><br><span class="line">            <span class="keyword">for</span> (<span class="type">int</span> i : id) &#123;</span><br><span class="line">                t += s[i];</span><br><span class="line">            &#125;</span><br><span class="line"></span><br><span class="line">            ranges::<span class="built_in">sort</span>(t);</span><br><span class="line"></span><br><span class="line">            <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; t.<span class="built_in">size</span>(); i++) &#123;</span><br><span class="line">                s[id[i]] = t[i];</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;</span><br><span class="line"></span><br><span class="line">        <span class="keyword">return</span> s;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="五、两种方法的区别"><a href="#五、两种方法的区别" class="headerlink" title="五、两种方法的区别"></a>五、两种方法的区别</h2><table>
+<thead>
+<tr>
+<th>对比</th>
+<th>DFS</th>
+<th>并查集</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>核心思想</td>
+<td>遍历图</td>
+<td>合并集合</td>
+</tr>
+<tr>
+<td>如何找连通分量</td>
+<td>DFS 搜索</td>
+<td>find 查找根节点</td>
+</tr>
+<tr>
+<td>如何保存分组</td>
+<td>idx</td>
+<td>idx_groups</td>
+</tr>
+<tr>
+<td>是否需要建图</td>
+<td>需要</td>
+<td>不需要</td>
+</tr>
+<tr>
+<td>排序处理</td>
+<td>相同</td>
+<td>相同</td>
+</tr>
+</tbody></table>
+<p>两种方法最终都做同一件事情：</p>
+<p><strong>找到可以互相交换的位置，把这些位置的字符排序，再按照下标顺序放回去。</strong></p>
+<p>DFS 更容易帮助我们理解图的连通性；并查集则是解决动态连通关系的经典工具。</p>
+<h2 id="六、涉及的-C-新语法"><a href="#六、涉及的-C-新语法" class="headerlink" title="六、涉及的 C++ 新语法"></a>六、涉及的 C++ 新语法</h2><p>这两份代码中还有几个值得掌握的 C++ 语法。</p>
+<h3 id="1-Lambda-表达式"><a href="#1-Lambda-表达式" class="headerlink" title="1. Lambda 表达式"></a>1. Lambda 表达式</h3><p>例如：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">auto</span> dfs = [&amp;](<span class="type">int</span> x) &#123;</span><br><span class="line">    vis[x] = <span class="literal">true</span>;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<p>基本结构：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">[capture](参数) &#123;</span><br><span class="line">    函数体</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<p>其中：</p>
+<ul>
+<li><code>[]</code>：捕获列表。</li>
+<li><code>&amp;</code>：按引用捕获外部变量。</li>
+<li><code>()</code>：函数参数。</li>
+<li><code>{}</code>：函数体。</li>
+</ul>
+<p>本题中使用 <code>[&amp;]</code>，是因为 DFS 需要访问外部的 <code>vis</code>、<code>idx</code> 和 <code>g</code>。</p>
+<h3 id="2-C-23-递归-Lambda：this-auto"><a href="#2-C-23-递归-Lambda：this-auto" class="headerlink" title="2. C++23 递归 Lambda：this auto&amp;&amp;"></a>2. C++23 递归 Lambda：this auto&amp;&amp;</h3><p>你的代码：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">auto</span> dfs = [&amp;](<span class="keyword">this</span> <span class="keyword">auto</span>&amp;&amp; dfs, <span class="type">int</span> x) -&gt; <span class="type">void</span> &#123;</span><br><span class="line">    <span class="built_in">dfs</span>(x - <span class="number">1</span>);</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<p>这里：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">this</span> <span class="keyword">auto</span>&amp;&amp; dfs</span><br></pre></td></tr></table></figure>
+
+<p>是 C++23 的显式对象参数，也叫 Deducing this。</p>
+<p>它让 Lambda 可以在内部直接调用自己。</p>
+<p>传统泛型 Lambda 递归需要：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">auto</span> dfs = [&amp;](<span class="keyword">auto</span>&amp;&amp; self, <span class="type">int</span> x) &#123;</span><br><span class="line">    <span class="built_in">self</span>(self, x - <span class="number">1</span>);</span><br><span class="line">&#125;;</span><br><span class="line"></span><br><span class="line"><span class="built_in">dfs</span>(dfs, <span class="number">5</span>);</span><br></pre></td></tr></table></figure>
+
+<p>C++23 写法：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">auto</span> dfs = [&amp;](<span class="keyword">this</span> <span class="keyword">auto</span>&amp;&amp; dfs, <span class="type">int</span> x) &#123;</span><br><span class="line">    <span class="built_in">dfs</span>(x - <span class="number">1</span>);</span><br><span class="line">&#125;;</span><br><span class="line"></span><br><span class="line"><span class="built_in">dfs</span>(<span class="number">5</span>);</span><br></pre></td></tr></table></figure>
+
+<p>少了显式传递 <code>self</code> 的步骤。</p>
+<p>注意：<code>this auto&amp;&amp;</code> 是 C++23 特性，不是 C++20 特性。</p>
+<h3 id="3-ranges-sort"><a href="#3-ranges-sort" class="headerlink" title="3. ranges::sort"></a>3. ranges::sort</h3><p>以前排序需要：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sort</span>(idx.<span class="built_in">begin</span>(), idx.<span class="built_in">end</span>());</span><br></pre></td></tr></table></figure>
+
+<p>使用 C++20 的范围算法：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ranges::<span class="built_in">sort</span>(idx);</span><br></pre></td></tr></table></figure>
+
+<p>可以直接把容器传进去，不需要手动提供 <code>begin()</code> 和 <code>end()</code>。</p>
+<p>它不仅能排序 <code>vector</code>，也可以排序 <code>string</code>：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">string t = <span class="string">&quot;dcab&quot;</span>;</span><br><span class="line">ranges::<span class="built_in">sort</span>(t);</span><br><span class="line"></span><br><span class="line"><span class="comment">// t = &quot;abcd&quot;</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="4-范围-for-循环"><a href="#4-范围-for-循环" class="headerlink" title="4. 范围 for 循环"></a>4. 范围 for 循环</h3><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">for</span> (<span class="keyword">auto</span>&amp; p : pairs) &#123;</span><br><span class="line">    <span class="comment">// 使用 p</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>相当于：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; pairs.<span class="built_in">size</span>(); i++) &#123;</span><br><span class="line">    <span class="keyword">auto</span>&amp; p = pairs[i];</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>其中：</p>
+<ul>
+<li><code>auto</code>：自动推导类型。</li>
+<li><code>&amp;</code>：引用，避免复制元素。</li>
+<li><code>:</code>：依次遍历容器中的元素。</li>
+</ul>
+<h3 id="5-emplace-back"><a href="#5-emplace-back" class="headerlink" title="5. emplace_back"></a>5. emplace_back</h3><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">idx_groups[<span class="built_in">find</span>(i)].<span class="built_in">emplace_back</span>(i);</span><br></pre></td></tr></table></figure>
+
+<p>作用：向容器末尾添加一个元素。</p>
+<p>类似：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">idx_groups[<span class="built_in">find</span>(i)].<span class="built_in">push_back</span>(i);</span><br></pre></td></tr></table></figure>
+
+<p>这里直接传入 <code>i</code>，就能把下标添加到对应的组中。</p>
+<hr>
+<h2 id="七、复杂度分析"><a href="#七、复杂度分析" class="headerlink" title="七、复杂度分析"></a>七、复杂度分析</h2><p>设：</p>
+<ul>
+<li>n：字符串长度。</li>
+<li>m：pairs 的数量。</li>
+<li>k：某个连通分量的节点数量。</li>
+</ul>
+<p><strong>DFS：</strong></p>
+<ul>
+<li>建图：O(n + m)</li>
+<li>DFS 遍历：O(n + m)</li>
+<li>排序：O(Σ k log k)</li>
+<li>空间：O(n + m)，包括邻接表和递归栈。</li>
+</ul>
+<p>整体时间复杂度：</p>
+<p><code>O(n + m + n log n)</code></p>
+<p><strong>并查集：</strong></p>
+<ul>
+<li>初始化：O(n)</li>
+<li>合并与查找：路径压缩可以减少后续查找开销。</li>
+<li>分组：O(n)</li>
+<li>排序：O(Σ k log k)</li>
+</ul>
+<p>如果进一步加入按秩或按大小合并，查找和合并的均摊复杂度可以达到 O(α(n))。</p>
+<p>空间复杂度：O(n)。</p>
+<hr>
+<h2 id="八、最后总结"><a href="#八、最后总结" class="headerlink" title="八、最后总结"></a>八、最后总结</h2><p>这道题真正需要掌握的不是交换操作，而是<strong>连通分量</strong>。</p>
+<p>可以把它想象成几个独立的班级：</p>
+<ul>
+<li>班级内部的同学可以互相交换手里的字母。</li>
+<li>不同班级之间不能交换。</li>
+<li>想让整个字符串字典序最小，就让每个班级内部的字母从小到大排列，再按照座位号放回去。</li>
+</ul>
+<p>两种方法的区别只是找班级的方式不同：</p>
+<ul>
+<li>DFS：从一个人出发，沿着关系找到整个班级。</li>
+<li>并查集：不断合并有关系的人，最后按照根节点分班。</li>
+</ul>
+<p><strong>建议：两种都掌握。</strong> DFS 帮助你理解图的遍历，并查集则是算法面试中非常重要的连通性工具。</p>
+
+        
+        <br />
+        <div id="comment-container">
+        </div>
+        <div id="disqus_thread"></div>
+        <div id="lv-container"></div>
+        <div class="giscus"></div>
+    </div>
+</div>
+
+    </div>
+</div>
+
+
+<footer class="footer">
+    <ul class="list-inline text-center">
+        
+        
+
+        
+
+        
+
+        
+
+        
+
+    </ul>
+    
+    
+        <p class="visit-stats" aria-label="全站访问统计">
+    <span class="visit-stat" title="由不蒜子提供的去重访客估算">
+        <span class="visit-stat-label">全站访客（估算）</span>
+        <strong id="busuanzi_value_site_uv" aria-live="polite">—</strong>
+    </span>
+    <span class="visit-stat">
+        <span class="visit-stat-label">全站浏览量</span>
+        <span><strong id="busuanzi_value_site_pv" aria-live="polite">—</strong> 次</span>
+    </span>
+</p>
+
+    
+    <p>Created By <a target="_blank" rel="noopener" href="https://hexo.io/">Hexo</a>  Theme <a target="_blank" rel="noopener" href="https://github.com/aircloud/hexo-theme-aircloud">AirCloud</a></p>
+</footer>
+
+
+
+
+</body>
+
+<script>
+    // We expose some of the variables needed by the front end
+    window.hexo_search_path = "search.json"
+    window.hexo_root = "/"
+    window.isPost = true
+</script>
+
+<script src="/js/index.js"></script>
+
+<script data-site-url="https://yuexihuanchen.github.io">
+    if (location.origin === new URL(document.currentScript.dataset.siteUrl).origin) {
+        const counter = document.createElement('script');
+        counter.src = 'https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js';
+        document.head.appendChild(counter);
+    }
+</script>
+
+
+
+
+
+
+</html>
