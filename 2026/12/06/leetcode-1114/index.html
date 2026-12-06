@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang=zh-CN>
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta property="og:description" content="">
+    <meta property="og:type" content="website">
+    <meta name="description" content="">
+    <meta name="keyword"  content="">
+    <link rel="shortcut icon" href="/img/favicon.ico">
+
+    <title>
+        
+        LeetCode 1114. 按序打印：深入理解 C++ 多线程同步的九种实现 - yuexihuachen
+        
+    </title>
+
+    <!-- Custom CSS -->
+    
+<link rel="stylesheet" href="/css/aircloud.css">
+
+    <link rel="stylesheet" href="/css/blog.css?v=20261127-6">
+    
+<link rel="stylesheet" href="/css/gitment.css">
+
+    <!--<link rel="stylesheet" href="https://imsun.github.io/gitment/style/default.css">-->
+    <link href="//at.alicdn.com/t/font_620856_28hi1hpxx24.css" rel="stylesheet" type="text/css">
+    <!-- ga & ba script hoook -->
+    <script></script>
+
+    
+
+
+
+
+
+
+
+
+
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+<body class="blog-site">
+
+<div class="site-nav-toggle" id="site-nav-toggle">
+    <button type="button" aria-label="导航菜单" aria-controls="nav-content" aria-expanded="false">
+        <span class="btn-bar"></span>
+        <span class="btn-bar"></span>
+        <span class="btn-bar"></span>
+    </button>
+</div>
+
+
+
+<div class="index-container">
+    
+    <div class="index-left">
+        
+<div class="nav" id="nav">
+    <div class="avatar-name">
+        <div class="avatar ">
+            <img src="/img/avatar.jpg" alt="yuexihuachen 的头像" />
+        </div>
+        <div class="name">
+            <i>yuexihuachen</i>
+        </div>
+    </div>
+    <div class="contents" id="nav-content">
+        <ul>
+            <li >
+                <a href="/" >
+                    <i class="iconfont icon-shouye1"></i>
+                    <span>首页</span>
+                </a>
+            </li>
+            <li >
+                <a href="/leetcode/" >
+                    <span>力扣每日一题</span>
+                </a>
+            </li>
+            <li >
+                <a href="/tags" >
+                    <i class="iconfont icon-biaoqian1"></i>
+                    <span>标签</span>
+                </a>
+            </li>
+            <li >
+                <a href="/archives" >
+                    <i class="iconfont icon-guidang2"></i>
+                    <span>归档</span>
+                </a>
+            </li>
+            <li>
+                <a target="_blank" rel="noopener" href="https://my-site-pink-iota.vercel.app/">
+                    <i class="iconfont icon-shoucang1" aria-hidden="true"></i>
+                    <span>数字花园</span>
+                </a>
+            </li>
+            <li >
+                <a href="/collect/" >
+                    <i class="iconfont icon-shoucang1"></i>
+                    <span>收藏</span>
+                </a>
+            </li>
+            <li >
+                <a href="/about/" >
+                    <i class="iconfont icon-guanyu2"></i>
+                    <span>关于</span>
+                </a>
+            </li>
+            
+            <li>
+                <button id="search" type="button">
+                    <i class="iconfont icon-sousuo1"></i>
+                    <span>搜索</span>
+                </button>
+            </li>
+            
+        </ul>
+    </div>
+    
+        <div id="toc" class="toc-article">
+    <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E9%A2%98%E7%9B%AE%E6%8F%8F%E8%BF%B0"><span class="toc-text">一、题目描述</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E9%97%AE%E9%A2%98%E6%9C%AC%E8%B4%A8%EF%BC%9A%E4%BA%92%E6%96%A5%E4%B8%8D%E7%AD%89%E4%BA%8E%E5%90%8C%E6%AD%A5"><span class="toc-text">二、问题本质：互斥不等于同步</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E6%96%B9%E6%B3%95%E4%B8%80%EF%BC%9A%E5%8E%9F%E5%AD%90%E6%93%8D%E4%BD%9C%EF%BC%88C-11%EF%BC%89"><span class="toc-text">三、方法一：原子操作（C++11）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%AE%9E%E7%8E%B0"><span class="toc-text">实现</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8E%9F%E7%90%86"><span class="toc-text">原理</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%86%85%E5%AD%98%E5%BA%8F"><span class="toc-text">内存序</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BC%98%E7%BC%BA%E7%82%B9"><span class="toc-text">优缺点</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E6%96%B9%E6%B3%95%E4%BA%8C%EF%BC%9A%E5%8E%9F%E5%AD%90%E7%AD%89%E5%BE%85%EF%BC%88C-20%EF%BC%89"><span class="toc-text">四、方法二：原子等待（C++20）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E6%96%B9%E6%B3%95%E4%B8%89%EF%BC%9A%E6%9D%A1%E4%BB%B6%E5%8F%98%E9%87%8F%EF%BC%88C-11%EF%BC%89"><span class="toc-text">五、方法三：条件变量（C++11）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8E%9F%E7%90%86%EF%BC%9A%E9%A4%90%E5%8E%85%E5%8F%AB%E5%8F%B7"><span class="toc-text">原理：餐厅叫号</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E6%98%AF-unique-lock%EF%BC%9F"><span class="toc-text">为什么是 unique_lock？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%8D%E8%83%BD%E7%94%A8-if-%E6%88%96-notify-one%EF%BC%9F"><span class="toc-text">为什么不能用 if 或 notify_one？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%B7%A5%E7%A8%8B%E5%BA%94%E7%94%A8%EF%BC%9A%E7%BA%BF%E7%A8%8B%E6%B1%A0"><span class="toc-text">工程应用：线程池</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E3%80%81%E6%96%B9%E6%B3%95%E5%9B%9B%EF%BC%9AC-20-%E4%BF%A1%E5%8F%B7%E9%87%8F"><span class="toc-text">六、方法四：C++20 信号量</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8E%9F%E7%90%86%EF%BC%9A%E6%8E%A5%E5%8A%9B%E8%B5%9B"><span class="toc-text">原理：接力赛</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%83%E3%80%81%E6%96%B9%E6%B3%95%E4%BA%94%EF%BC%9APOSIX-%E4%BF%A1%E5%8F%B7%E9%87%8F%EF%BC%88Linux%EF%BC%89"><span class="toc-text">七、方法五：POSIX 信号量（Linux）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AB%E3%80%81%E6%96%B9%E6%B3%95%E5%85%AD%EF%BC%9A%E7%BA%BF%E7%A8%8B%E5%B1%8F%E9%9A%9C%EF%BC%88C-20%EF%BC%89"><span class="toc-text">八、方法六：线程屏障（C++20）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8E%9F%E7%90%86%EF%BC%9A%E6%B8%B8%E6%88%8F%E5%89%AF%E6%9C%AC%E9%9B%86%E5%90%88%E7%82%B9"><span class="toc-text">原理：游戏副本集合点</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B9%9D%E3%80%81%E6%96%B9%E6%B3%95%E4%B8%83%EF%BC%9A%E9%97%A8%E9%97%A9-Latch%EF%BC%88C-20%EF%BC%89"><span class="toc-text">九、方法七：门闩 Latch（C++20）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%81%E3%80%81%E6%96%B9%E6%B3%95%E5%85%AB%EF%BC%9APromise-Future-%E4%B8%80%E6%AC%A1%E6%80%A7%E6%B6%88%E6%81%AF%E9%80%9A%E9%81%93%EF%BC%88C-11%EF%BC%89"><span class="toc-text">十、方法八：Promise &#x2F; Future 一次性消息通道（C++11）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8E%9F%E7%90%86%EF%BC%9A%E5%BF%AB%E9%80%92%E5%8F%96%E4%BB%B6"><span class="toc-text">原理：快递取件</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%81%E4%B8%80%E3%80%81%E6%96%B9%E6%B3%95%E4%B9%9D%EF%BC%9A%E7%BA%BF%E7%A8%8B%E5%AE%89%E5%85%A8%E6%B6%88%E6%81%AF%E9%98%9F%E5%88%97%EF%BC%88C-11%EF%BC%89"><span class="toc-text">十一、方法九：线程安全消息队列（C++11）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8E%9F%E7%90%86%EF%BC%9A%E9%82%AE%E7%AE%B1"><span class="toc-text">原理：邮箱</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%81%E4%BA%8C%E3%80%81%E6%96%B9%E6%A1%88%E5%AF%B9%E6%AF%94"><span class="toc-text">十二、方案对比</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99"><span class="toc-text">参考资料</span></a></li></ol>
+</div>
+    
+</div>
+
+
+<div class="search-field" id="search-field">
+    <div class="search-bg" id="search-bg"></div>
+    <div class="search-container">
+        <div class="search-input">
+            <span id="esc-search"> <i class="icon-fanhui iconfont"></i></span>
+            <input id="search-input" aria-label="搜索"/>
+            <span id="begin-search">搜索</span>
+        </div>
+        <div class="search-result-container" id="search-result-container">
+
+        </div>
+    </div>
+</div>
+
+        
+    </div>
+    
+    <div class="index-middle blog-content">
+        <!-- Main Content -->
+        
+
+
+<div class="post-container">
+    <div class="post-title">
+        LeetCode 1114. 按序打印：深入理解 C++ 多线程同步的九种实现
+    </div>
+
+    <div class="post-meta">
+        <span class="attr">发布于：<span>2026-12-06 19:00:00</span></span>
+        
+        <span class="attr">标签：/
+        
+        <a class="tag" href="/tags/#C++" title="C++">C++</a>
+        <span>/</span>
+        
+        <a class="tag" href="/tags/#多线程" title="多线程">多线程</a>
+        <span>/</span>
+        
+        <a class="tag" href="/tags/#LeetCode" title="LeetCode">LeetCode</a>
+        <span>/</span>
+        
+        <a class="tag" href="/tags/#并发编程" title="并发编程">并发编程</a>
+        <span>/</span>
+        
+        </span>
+        
+        <span class="attr">本文浏览 <strong id="busuanzi_value_page_pv" aria-live="polite">—</strong> 次</span>
+        
+            <span class="attr"><a href="/leetcode/">力扣每日一题</a></span>
+        
+    </div>
+    <div class="post-content ">
+        <h2 id="一、题目描述"><a href="#一、题目描述" class="headerlink" title="一、题目描述"></a>一、题目描述</h2><p><a target="_blank" rel="noopener" href="https://leetcode.cn/problems/print-in-order/">LeetCode 1114. 按序打印</a></p>
+<p>三个线程 A、B、C 共用一个 Foo 实例，分别调用 first、second、third。操作系统不保证线程启动或调度顺序，要求最终输出始终为：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">firstsecondthird</span><br></pre></td></tr></table></figure>
+
+<p>例如，线程启动顺序为 C、B、A 时，C 必须等待 B 完成打印，B 必须等待 A 完成打印。</p>
+<span id="more"></span>
+
+<h2 id="二、问题本质：互斥不等于同步"><a href="#二、问题本质：互斥不等于同步" class="headerlink" title="二、问题本质：互斥不等于同步"></a>二、问题本质：互斥不等于同步</h2><ul>
+<li>互斥：同一时刻只有一个线程访问临界区。</li>
+<li>同步：线程按照指定的依赖关系协作。</li>
+</ul>
+<p>本题需要建立两条依赖：first 打印完成 → second 打印开始 → third 打印开始。三个方法各调用一次，且回调正常返回。下面的每种方案均独立使用，不要把多个 Foo 类同时复制进同一源文件。</p>
+<p>仅使用一把 mutex 不够：如果 C 先拿到锁，它就会先打印 third。也不能让 A 锁定普通 mutex，再由 B 解锁，因为普通互斥锁具有线程所有权。</p>
+<h2 id="三、方法一：原子操作（C-11）"><a href="#三、方法一：原子操作（C-11）" class="headerlink" title="三、方法一：原子操作（C++11）"></a>三、方法一：原子操作（C++11）</h2><h3 id="实现"><a href="#实现" class="headerlink" title="实现"></a>实现</h3><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;atomic&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;functional&gt;</span></span></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std;</span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Foo</span> &#123;</span><br><span class="line">    atomic&lt;<span class="type">int</span>&gt; flag&#123;<span class="number">0</span>&#125;;</span><br><span class="line"><span class="keyword">public</span>:</span><br><span class="line">    <span class="function"><span class="type">void</span> <span class="title">first</span><span class="params">(function&lt;<span class="type">void</span>()&gt; printFirst)</span> </span>&#123;</span><br><span class="line">        <span class="built_in">printFirst</span>();</span><br><span class="line">        flag.<span class="built_in">store</span>(<span class="number">1</span>);</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="function"><span class="type">void</span> <span class="title">second</span><span class="params">(function&lt;<span class="type">void</span>()&gt; printSecond)</span> </span>&#123;</span><br><span class="line">        <span class="keyword">while</span> (flag.<span class="built_in">load</span>() != <span class="number">1</span>) &#123;&#125;</span><br><span class="line">        <span class="built_in">printSecond</span>();</span><br><span class="line">        flag.<span class="built_in">store</span>(<span class="number">2</span>);</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="function"><span class="type">void</span> <span class="title">third</span><span class="params">(function&lt;<span class="type">void</span>()&gt; printThird)</span> </span>&#123;</span><br><span class="line">        <span class="keyword">while</span> (flag.<span class="built_in">load</span>() != <span class="number">2</span>) &#123;&#125;</span><br><span class="line">        <span class="built_in">printThird</span>();</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<h3 id="原理"><a href="#原理" class="headerlink" title="原理"></a>原理</h3><p>把 flag 想象成生产线的进度牌：</p>
+<table>
+<thead>
+<tr>
+<th>flag</th>
+<th>含义</th>
+<th>可以打印</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>第一阶段未完成</td>
+<td>first</td>
+</tr>
+<tr>
+<td>1</td>
+<td>第一阶段完成</td>
+<td>second</td>
+</tr>
+<tr>
+<td>2</td>
+<td>第二阶段完成</td>
+<td>third</td>
+</tr>
+</tbody></table>
+<p>假设 C 最先运行，它不断读取 flag，发现不等于 2，因此无法打印。B 同理。A 完成打印后将 flag 设置为 1，B 才能继续。</p>
+<p>普通 int 不可以直接替代 atomic：并发读写普通变量且没有同步会导致数据竞争，属于未定义行为。volatile 也不能解决该问题。</p>
+<h3 id="内存序"><a href="#内存序" class="headerlink" title="内存序"></a>内存序</h3><p>默认的 load 和 store 使用 memory_order_seq_cst（顺序一致性）。也可以使用更精确的 release&#x2F;acquire：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// A</span></span><br><span class="line"><span class="built_in">printFirst</span>();</span><br><span class="line">flag.<span class="built_in">store</span>(<span class="number">1</span>, memory_order_release);</span><br><span class="line"></span><br><span class="line"><span class="comment">// B</span></span><br><span class="line"><span class="keyword">while</span> (flag.<span class="built_in">load</span>(memory_order_acquire) != <span class="number">1</span>) &#123;&#125;</span><br><span class="line"><span class="built_in">printSecond</span>();</span><br><span class="line">flag.<span class="built_in">store</span>(<span class="number">2</span>, memory_order_release);</span><br><span class="line"></span><br><span class="line"><span class="comment">// C</span></span><br><span class="line"><span class="keyword">while</span> (flag.<span class="built_in">load</span>(memory_order_acquire) != <span class="number">2</span>) &#123;&#125;</span><br><span class="line"><span class="built_in">printThird</span>();</span><br></pre></td></tr></table></figure>
+
+<p>当 acquire 读取到对应 release 写入的值时，两者建立 synchronizes-with 关系，使发布前的操作 happens-before 接收后的操作。因此不仅是 flag 的访问安全，前序任务对其他共享数据的修改也可以通过该同步关系发布给后续线程。</p>
+<p>注意：atomic 不代表整个算法必然无锁，也不保证所有类型的 atomic 都是 lock-free。memory_order_relaxed 只提供原子性及该变量的修改顺序，不足以替代本例需要的跨线程发布与获取关系。</p>
+<h3 id="优缺点"><a href="#优缺点" class="headerlink" title="优缺点"></a>优缺点</h3><p>自旋像不断询问“好了吗？”。短暂等待可能避免休眠唤醒开销，但长期等待会消耗 CPU，还可能带来缓存一致性流量。适合理解原子操作，不建议将无界忙等作为服务端的默认等待方式。</p>
+<h2 id="四、方法二：原子等待（C-20）"><a href="#四、方法二：原子等待（C-20）" class="headerlink" title="四、方法二：原子等待（C++20）"></a>四、方法二：原子等待（C++20）</h2><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;atomic&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;functional&gt;</span></span></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std;</span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Foo</span> &#123;</span><br><span class="line">    atomic&lt;<span class="type">int</span>&gt; flag&#123;<span class="number">0</span>&#125;;</span><br><span class="line">    <span class="function"><span class="type">void</span> <span class="title">waitFor</span><span class="params">(<span class="type">int</span> target)</span> </span>&#123;</span><br><span class="line">        <span class="type">int</span> current = flag.<span class="built_in">load</span>();</span><br><span class="line">        <span class="keyword">while</span> (current &lt; target) &#123;</span><br><span class="line">            flag.<span class="built_in">wait</span>(current);</span><br><span class="line">            current = flag.<span class="built_in">load</span>();</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line"><span class="keyword">public</span>:</span><br><span class="line">    <span class="function"><span class="type">void</span> <span class="title">first</span><span class="params">(function&lt;<span class="type">void</span>()&gt; printFirst)</span> </span>&#123;</span><br><span class="line">        <span class="built_in">printFirst</span>();</span><br><span class="line">        flag.<span class="built_in">store</span>(<span class="number">1</span>);</span><br><span class="line">        flag.notify_all();</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="function"><span class="type">void</span> <span class="title">second</span><span class="params">(function&lt;<span class="type">void</span>()&gt; printSecond)</span> </span>&#123;</span><br><span class="line">        <span class="built_in">waitFor</span>(<span class="number">1</span>);</span><br><span class="line">        <span class="built_in">printSecond</span>();</span><br><span class="line">        flag.<span class="built_in">store</span>(<span class="number">2</span>);</span><br><span class="line">        flag.notify_all();</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="function"><span class="type">void</span> <span class="title">third</span><span class="params">(function&lt;<span class="type">void</span>()&gt; printThird)</span> </span>&#123;</span><br><span class="line">        <span class="built_in">waitFor</span>(<span class="number">2</span>);</span><br><span class="line">        <span class="built_in">printThird</span>();</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<p>wait(old) 等待原子值不再等于 old，而不是等待其等于 old。被唤醒后重新读取状态，直到达到目标阶段。先 store 再 notify_all，可让等待者观察新状态；如果状态已改变，wait 不会因为错过先前通知而一直等待旧值。</p>
+<p>相比纯自旋，这种方案允许底层采用阻塞等待，通常更节省 CPU。但标准不要求使用某个特定的系统调用。</p>
+<h2 id="五、方法三：条件变量（C-11）"><a href="#五、方法三：条件变量（C-11）" class="headerlink" title="五、方法三：条件变量（C++11）"></a>五、方法三：条件变量（C++11）</h2><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;mutex&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;condition_variable&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;functional&gt;</span></span></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std;</span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Foo</span> &#123;</span><br><span class="line">    mutex mtx;</span><br><span class="line">    condition_variable cv;</span><br><span class="line">    <span class="type">int</span> flag = <span class="number">0</span>;</span><br><span class="line"><span class="keyword">public</span>:</span><br><span class="line">    <span class="function"><span class="type">void</span> <span class="title">first</span><span class="params">(function&lt;<span class="type">void</span>()&gt; printFirst)</span> </span>&#123;</span><br><span class="line">        &#123;</span><br><span class="line">            <span class="function">lock_guard&lt;mutex&gt; <span class="title">lock</span><span class="params">(mtx)</span></span>;</span><br><span class="line">            <span class="built_in">printFirst</span>();</span><br><span class="line">            flag = <span class="number">1</span>;</span><br><span class="line">        &#125;</span><br><span class="line">        cv.notify_all();</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="function"><span class="type">void</span> <span class="title">second</span><span class="params">(function&lt;<span class="type">void</span>()&gt; printSecond)</span> </span>&#123;</span><br><span class="line">        &#123;</span><br><span class="line">            <span class="function">unique_lock&lt;mutex&gt; <span class="title">lock</span><span class="params">(mtx)</span></span>;</span><br><span class="line">            cv.<span class="built_in">wait</span>(lock, [<span class="keyword">this</span>] &#123; <span class="keyword">return</span> flag == <span class="number">1</span>; &#125;);</span><br><span class="line">            <span class="built_in">printSecond</span>();</span><br><span class="line">            flag = <span class="number">2</span>;</span><br><span class="line">        &#125;</span><br><span class="line">        cv.notify_all();</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="function"><span class="type">void</span> <span class="title">third</span><span class="params">(function&lt;<span class="type">void</span>()&gt; printThird)</span> </span>&#123;</span><br><span class="line">        <span class="function">unique_lock&lt;mutex&gt; <span class="title">lock</span><span class="params">(mtx)</span></span>;</span><br><span class="line">        cv.<span class="built_in">wait</span>(lock, [<span class="keyword">this</span>] &#123; <span class="keyword">return</span> flag == <span class="number">2</span>; &#125;);</span><br><span class="line">        <span class="built_in">printThird</span>();</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<h3 id="原理：餐厅叫号"><a href="#原理：餐厅叫号" class="headerlink" title="原理：餐厅叫号"></a>原理：餐厅叫号</h3><p>条件变量就像餐厅叫号器；flag 是真正的叫号状态，mutex 保护这一状态。</p>
+<p>wait(lock, predicate) 等价于：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">while</span> (!<span class="built_in">predicate</span>()) &#123;</span><br><span class="line">    cv.<span class="built_in">wait</span>(lock);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>等待过程：</p>
+<ol>
+<li>获取 mutex，检查条件。</li>
+<li>条件不满足时，原子地释放锁并进入条件变量等待。</li>
+<li>被通知或虚假唤醒时，重新获取锁。</li>
+<li>再次检查条件，满足才继续，否则再次等待。</li>
+</ol>
+<p>如果等待时不释放 mutex，A 就没有机会修改 flag，可能造成死锁。</p>
+<h3 id="为什么是-unique-lock？"><a href="#为什么是-unique-lock？" class="headerlink" title="为什么是 unique_lock？"></a>为什么是 unique_lock？</h3><table>
+<thead>
+<tr>
+<th>特性</th>
+<th>lock_guard</th>
+<th>unique_lock</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>RAII 自动管理锁</td>
+<td>是</td>
+<td>是</td>
+</tr>
+<tr>
+<td>主动解锁、重新加锁</td>
+<td>否</td>
+<td>是</td>
+</tr>
+<tr>
+<td>延迟加锁</td>
+<td>否</td>
+<td>是</td>
+</tr>
+<tr>
+<td>condition_variable::wait</td>
+<td>不支持</td>
+<td>支持</td>
+</tr>
+</tbody></table>
+<h3 id="为什么不能用-if-或-notify-one？"><a href="#为什么不能用-if-或-notify-one？" class="headerlink" title="为什么不能用 if 或 notify_one？"></a>为什么不能用 if 或 notify_one？</h3><p>if 只检查一次，不能处理虚假唤醒。B 和 C 共用 cv 但等待不同条件，A 若调用 notify_one，可能唤醒 C 而不是 B，C 重新等待后无人继续发通知。因此使用 notify_all；若分成两个条件变量，则可以分别 notify_one。</p>
+<p>条件变量不会保存通知，但受 mutex 保护的 flag 会保存状态，所以即便先通知后等待，谓词仍可正确判断。</p>
+<h3 id="工程应用：线程池"><a href="#工程应用：线程池" class="headerlink" title="工程应用：线程池"></a>工程应用：线程池</h3><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// Worker：持锁检查队列，等待任务</span></span><br><span class="line"><span class="function">unique_lock&lt;mutex&gt; <span class="title">lock</span><span class="params">(mtx)</span></span>;</span><br><span class="line">cv.<span class="built_in">wait</span>(lock, [&amp;] &#123; <span class="keyword">return</span> stop || !tasks.<span class="built_in">empty</span>(); &#125;);</span><br></pre></td></tr></table></figure>
+
+<p>提交任务的一方持锁入队，解锁后 notify_one。Worker 取出任务后应在锁外执行任务，以免长任务占据队列锁。本题可控的打印回调在锁内执行是简化写法。</p>
+<h2 id="六、方法四：C-20-信号量"><a href="#六、方法四：C-20-信号量" class="headerlink" title="六、方法四：C++20 信号量"></a>六、方法四：C++20 信号量</h2><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;semaphore&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;functional&gt;</span></span></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std;</span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Foo</span> &#123;</span><br><span class="line">    binary_semaphore s1&#123;<span class="number">0</span>&#125;;</span><br><span class="line">    binary_semaphore s2&#123;<span class="number">0</span>&#125;;</span><br><span class="line"><span class="keyword">public</span>:</span><br><span class="line">    <span class="function"><span class="type">void</span> <span class="title">first</span><span class="params">(function&lt;<span class="type">void</span>()&gt; printFirst)</span> </span>&#123;</span><br><span class="line">        <span class="built_in">printFirst</span>();</span><br><span class="line">        s1.<span class="built_in">release</span>();</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="function"><span class="type">void</span> <span class="title">second</span><span class="params">(function&lt;<span class="type">void</span>()&gt; printSecond)</span> </span>&#123;</span><br><span class="line">        s1.<span class="built_in">acquire</span>();</span><br><span class="line">        <span class="built_in">printSecond</span>();</span><br><span class="line">        s2.<span class="built_in">release</span>();</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="function"><span class="type">void</span> <span class="title">third</span><span class="params">(function&lt;<span class="type">void</span>()&gt; printThird)</span> </span>&#123;</span><br><span class="line">        s2.<span class="built_in">acquire</span>();</span><br><span class="line">        <span class="built_in">printThird</span>();</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<h3 id="原理：接力赛"><a href="#原理：接力赛" class="headerlink" title="原理：接力赛"></a>原理：接力赛</h3><p>信号量是许可证计数器。acquire 获取一个许可，没有许可就等待；release 增加许可。</p>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>s1</th>
+<th>s2</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>初始化</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>C、B 提前等待</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>A 打印后 release s1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>B acquire s1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>B 打印后 release s2</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>C acquire s2 并打印</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody></table>
+<p>表中是逻辑步骤，真实线程可能在 release 后立即取得许可。</p>
+<p>binary_semaphore 是 counting_semaphore&lt;1&gt; 的别名。本题用两个独立许可，避免 B 和 C 争抢同一个许可。信号量能保存许可，即使消费者尚未开始等待也不会丢失。它没有普通 mutex 的线程所有权限制。</p>
+<p>实际服务中 counting_semaphore&lt;4&gt; slots{4} 可以用于限制同时执行的视频转码任务数，获取许可后应通过 RAII 保证异常时也能释放。</p>
+<h2 id="七、方法五：POSIX-信号量（Linux）"><a href="#七、方法五：POSIX-信号量（Linux）" class="headerlink" title="七、方法五：POSIX 信号量（Linux）"></a>七、方法五：POSIX 信号量（Linux）</h2><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;semaphore.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;functional&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;cerrno&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;system_error&gt;</span></span></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std;</span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Foo</span> &#123;</span><br><span class="line">    <span class="type">sem_t</span> s1, s2;</span><br><span class="line"></span><br><span class="line">    <span class="function"><span class="type">static</span> <span class="type">void</span> <span class="title">check</span><span class="params">(<span class="type">int</span> result)</span> </span>&#123;</span><br><span class="line">        <span class="keyword">if</span> (result == <span class="number">-1</span>)</span><br><span class="line">            <span class="keyword">throw</span> <span class="built_in">system_error</span>(errno, <span class="built_in">generic_category</span>());</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="function"><span class="type">static</span> <span class="type">void</span> <span class="title">wait</span><span class="params">(<span class="type">sem_t</span>&amp; s)</span> </span>&#123;</span><br><span class="line">        <span class="keyword">while</span> (<span class="built_in">sem_wait</span>(&amp;s) == <span class="number">-1</span>) &#123;</span><br><span class="line">            <span class="keyword">if</span> (errno != EINTR)</span><br><span class="line">                <span class="keyword">throw</span> <span class="built_in">system_error</span>(errno, <span class="built_in">generic_category</span>());</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line"><span class="keyword">public</span>:</span><br><span class="line">    <span class="built_in">Foo</span>() &#123;</span><br><span class="line">        <span class="built_in">check</span>(<span class="built_in">sem_init</span>(&amp;s1, <span class="number">0</span>, <span class="number">0</span>));</span><br><span class="line">        <span class="keyword">if</span> (<span class="built_in">sem_init</span>(&amp;s2, <span class="number">0</span>, <span class="number">0</span>) == <span class="number">-1</span>) &#123;</span><br><span class="line">            <span class="type">int</span> error = errno;</span><br><span class="line">            <span class="built_in">sem_destroy</span>(&amp;s1);</span><br><span class="line">            <span class="keyword">throw</span> <span class="built_in">system_error</span>(error, <span class="built_in">generic_category</span>());</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="built_in">Foo</span>(<span class="type">const</span> Foo&amp;) = <span class="keyword">delete</span>;</span><br><span class="line">    Foo&amp; <span class="keyword">operator</span>=(<span class="type">const</span> Foo&amp;) = <span class="keyword">delete</span>;</span><br><span class="line">    ~<span class="built_in">Foo</span>() &#123;</span><br><span class="line">        <span class="built_in">sem_destroy</span>(&amp;s1);</span><br><span class="line">        <span class="built_in">sem_destroy</span>(&amp;s2);</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="function"><span class="type">void</span> <span class="title">first</span><span class="params">(function&lt;<span class="type">void</span>()&gt; printFirst)</span> </span>&#123;</span><br><span class="line">        <span class="built_in">printFirst</span>();</span><br><span class="line">        <span class="built_in">check</span>(<span class="built_in">sem_post</span>(&amp;s1));</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="function"><span class="type">void</span> <span class="title">second</span><span class="params">(function&lt;<span class="type">void</span>()&gt; printSecond)</span> </span>&#123;</span><br><span class="line">        <span class="built_in">wait</span>(s1);</span><br><span class="line">        <span class="built_in">printSecond</span>();</span><br><span class="line">        <span class="built_in">check</span>(<span class="built_in">sem_post</span>(&amp;s2));</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="function"><span class="type">void</span> <span class="title">third</span><span class="params">(function&lt;<span class="type">void</span>()&gt; printThird)</span> </span>&#123;</span><br><span class="line">        <span class="built_in">wait</span>(s2);</span><br><span class="line">        <span class="built_in">printThird</span>();</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<p>sem_init 的第二个参数为 0，表示同一进程内的线程共享，第三个参数为初始许可数。sem_wait 对应 P 操作，sem_post 对应 V 操作。EINTR 表示被信号中断，应重试。对象销毁前必须保证没有线程再使用信号量。</p>
+<p>此实现面向 Linux&#x2F;POSIX，不是标准 C++ 跨平台方案。刷题环境支持 C++20 时，优先考虑标准库信号量。</p>
+<h2 id="八、方法六：线程屏障（C-20）"><a href="#八、方法六：线程屏障（C-20）" class="headerlink" title="八、方法六：线程屏障（C++20）"></a>八、方法六：线程屏障（C++20）</h2><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;barrier&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;functional&gt;</span></span></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std;</span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Foo</span> &#123;</span><br><span class="line">    barrier&lt;&gt; b1&#123;<span class="number">2</span>&#125;;</span><br><span class="line">    barrier&lt;&gt; b2&#123;<span class="number">2</span>&#125;;</span><br><span class="line"><span class="keyword">public</span>:</span><br><span class="line">    <span class="function"><span class="type">void</span> <span class="title">first</span><span class="params">(function&lt;<span class="type">void</span>()&gt; printFirst)</span> </span>&#123;</span><br><span class="line">        <span class="built_in">printFirst</span>();</span><br><span class="line">        b1.<span class="built_in">arrive_and_wait</span>();</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="function"><span class="type">void</span> <span class="title">second</span><span class="params">(function&lt;<span class="type">void</span>()&gt; printSecond)</span> </span>&#123;</span><br><span class="line">        b1.<span class="built_in">arrive_and_wait</span>();</span><br><span class="line">        <span class="built_in">printSecond</span>();</span><br><span class="line">        b2.<span class="built_in">arrive_and_wait</span>();</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="function"><span class="type">void</span> <span class="title">third</span><span class="params">(function&lt;<span class="type">void</span>()&gt; printThird)</span> </span>&#123;</span><br><span class="line">        b2.<span class="built_in">arrive_and_wait</span>();</span><br><span class="line">        <span class="built_in">printThird</span>();</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<h3 id="原理：游戏副本集合点"><a href="#原理：游戏副本集合点" class="headerlink" title="原理：游戏副本集合点"></a>原理：游戏副本集合点</h3><p>屏障有一个预期到达计数，arrive_and_wait 让当前线程到达并等待。当该阶段计数归零时，阶段完成，参与者可以继续。</p>
+<ul>
+<li>b1 需要 A 和 B 两次到达。A 打印后到达，B 必须等 b1 开放才打印。</li>
+<li>b2 需要 B 和 C 两次到达。B 打印后到达，C 必须等 b2 开放才打印。</li>
+</ul>
+<p>不能简单使用一个三方屏障让所有线程同时通过，因为通过屏障之后并没有保证 B 与 C 的打印顺序。屏障可重复用于多个阶段，适合并行计算、仿真和批量处理中的阶段同步。本题使用屏障还会让前序线程等待后序线程到达，这是额外的会合成本。</p>
+<h2 id="九、方法七：门闩-Latch（C-20）"><a href="#九、方法七：门闩-Latch（C-20）" class="headerlink" title="九、方法七：门闩 Latch（C++20）"></a>九、方法七：门闩 Latch（C++20）</h2><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;latch&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;functional&gt;</span></span></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std;</span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Foo</span> &#123;</span><br><span class="line">    latch l1&#123;<span class="number">1</span>&#125;;</span><br><span class="line">    latch l2&#123;<span class="number">1</span>&#125;;</span><br><span class="line"><span class="keyword">public</span>:</span><br><span class="line">    <span class="function"><span class="type">void</span> <span class="title">first</span><span class="params">(function&lt;<span class="type">void</span>()&gt; printFirst)</span> </span>&#123;</span><br><span class="line">        <span class="built_in">printFirst</span>();</span><br><span class="line">        l1.<span class="built_in">count_down</span>();</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="function"><span class="type">void</span> <span class="title">second</span><span class="params">(function&lt;<span class="type">void</span>()&gt; printSecond)</span> </span>&#123;</span><br><span class="line">        l1.<span class="built_in">wait</span>();</span><br><span class="line">        <span class="built_in">printSecond</span>();</span><br><span class="line">        l2.<span class="built_in">count_down</span>();</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="function"><span class="type">void</span> <span class="title">third</span><span class="params">(function&lt;<span class="type">void</span>()&gt; printThird)</span> </span>&#123;</span><br><span class="line">        l2.<span class="built_in">wait</span>();</span><br><span class="line">        <span class="built_in">printThird</span>();</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<p>门闩像倒计时门锁：count_down 减少剩余计数，归零后 wait 可以通过。不同于 barrier，latch 无法重置，但前序线程不必等待后序线程到达。因此它更贴合本题的一次性依赖。</p>
+<h2 id="十、方法八：Promise-Future-一次性消息通道（C-11）"><a href="#十、方法八：Promise-Future-一次性消息通道（C-11）" class="headerlink" title="十、方法八：Promise &#x2F; Future 一次性消息通道（C++11）"></a>十、方法八：Promise &#x2F; Future 一次性消息通道（C++11）</h2><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;future&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;functional&gt;</span></span></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std;</span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Foo</span> &#123;</span><br><span class="line">    promise&lt;<span class="type">void</span>&gt; p1, p2;</span><br><span class="line">    future&lt;<span class="type">void</span>&gt; f1, f2;</span><br><span class="line"><span class="keyword">public</span>:</span><br><span class="line">    <span class="built_in">Foo</span>() : <span class="built_in">f1</span>(p1.<span class="built_in">get_future</span>()), <span class="built_in">f2</span>(p2.<span class="built_in">get_future</span>()) &#123;&#125;</span><br><span class="line">    <span class="function"><span class="type">void</span> <span class="title">first</span><span class="params">(function&lt;<span class="type">void</span>()&gt; printFirst)</span> </span>&#123;</span><br><span class="line">        <span class="built_in">printFirst</span>();</span><br><span class="line">        p1.<span class="built_in">set_value</span>();</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="function"><span class="type">void</span> <span class="title">second</span><span class="params">(function&lt;<span class="type">void</span>()&gt; printSecond)</span> </span>&#123;</span><br><span class="line">        f1.<span class="built_in">get</span>();</span><br><span class="line">        <span class="built_in">printSecond</span>();</span><br><span class="line">        p2.<span class="built_in">set_value</span>();</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="function"><span class="type">void</span> <span class="title">third</span><span class="params">(function&lt;<span class="type">void</span>()&gt; printThird)</span> </span>&#123;</span><br><span class="line">        f2.<span class="built_in">get</span>();</span><br><span class="line">        <span class="built_in">printThird</span>();</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<h3 id="原理：快递取件"><a href="#原理：快递取件" class="headerlink" title="原理：快递取件"></a>原理：快递取件</h3><p>promise 和 future 关联同一共享状态。生产者通过 set_value 发布结果，消费者通过 get 等待并取得结果。这里用 void，因为不需要传递数据，只需要完成通知。</p>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>wait</th>
+<th>get</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>等待就绪</td>
+<td>是</td>
+<td>是</td>
+</tr>
+<tr>
+<td>获取结果</td>
+<td>否</td>
+<td>是</td>
+</tr>
+<tr>
+<td>传播共享状态中的异常</td>
+<td>否</td>
+<td>是</td>
+</tr>
+<tr>
+<td>使普通 future 失效</td>
+<td>否</td>
+<td>是</td>
+</tr>
+</tbody></table>
+<p>promise 一般只能设置一次结果，同一 promise 只能 get_future 一次。需要多个消费者时可考虑 shared_future。</p>
+<p>工程上线程池常用 packaged_task 配合 future，让提交任务的线程稍后获取返回值，而不是立即等待。</p>
+<h2 id="十一、方法九：线程安全消息队列（C-11）"><a href="#十一、方法九：线程安全消息队列（C-11）" class="headerlink" title="十一、方法九：线程安全消息队列（C++11）"></a>十一、方法九：线程安全消息队列（C++11）</h2><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;queue&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;mutex&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;condition_variable&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;functional&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;utility&gt;</span></span></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std;</span><br><span class="line"></span><br><span class="line"><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Channel</span> &#123;</span><br><span class="line">    queue&lt;T&gt; messages;</span><br><span class="line">    mutex mtx;</span><br><span class="line">    condition_variable cv;</span><br><span class="line"><span class="keyword">public</span>:</span><br><span class="line">    <span class="function"><span class="type">void</span> <span class="title">send</span><span class="params">(T value)</span> </span>&#123;</span><br><span class="line">        &#123;</span><br><span class="line">            <span class="function">lock_guard&lt;mutex&gt; <span class="title">lock</span><span class="params">(mtx)</span></span>;</span><br><span class="line">            messages.<span class="built_in">push</span>(<span class="built_in">move</span>(value));</span><br><span class="line">        &#125;</span><br><span class="line">        cv.notify_one();</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="function">T <span class="title">receive</span><span class="params">()</span> </span>&#123;</span><br><span class="line">        <span class="function">unique_lock&lt;mutex&gt; <span class="title">lock</span><span class="params">(mtx)</span></span>;</span><br><span class="line">        cv.<span class="built_in">wait</span>(lock, [<span class="keyword">this</span>] &#123; <span class="keyword">return</span> !messages.<span class="built_in">empty</span>(); &#125;);</span><br><span class="line">        T value = <span class="built_in">move</span>(messages.<span class="built_in">front</span>());</span><br><span class="line">        messages.<span class="built_in">pop</span>();</span><br><span class="line">        <span class="keyword">return</span> value;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Foo</span> &#123;</span><br><span class="line">    Channel&lt;<span class="type">int</span>&gt; ch1, ch2;</span><br><span class="line"><span class="keyword">public</span>:</span><br><span class="line">    <span class="function"><span class="type">void</span> <span class="title">first</span><span class="params">(function&lt;<span class="type">void</span>()&gt; printFirst)</span> </span>&#123;</span><br><span class="line">        <span class="built_in">printFirst</span>();</span><br><span class="line">        ch1.<span class="built_in">send</span>(<span class="number">1</span>);</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="function"><span class="type">void</span> <span class="title">second</span><span class="params">(function&lt;<span class="type">void</span>()&gt; printSecond)</span> </span>&#123;</span><br><span class="line">        ch1.<span class="built_in">receive</span>();</span><br><span class="line">        <span class="built_in">printSecond</span>();</span><br><span class="line">        ch2.<span class="built_in">send</span>(<span class="number">1</span>);</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="function"><span class="type">void</span> <span class="title">third</span><span class="params">(function&lt;<span class="type">void</span>()&gt; printThird)</span> </span>&#123;</span><br><span class="line">        ch2.<span class="built_in">receive</span>();</span><br><span class="line">        <span class="built_in">printThird</span>();</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<h3 id="原理：邮箱"><a href="#原理：邮箱" class="headerlink" title="原理：邮箱"></a>原理：邮箱</h3><p>queue 保存消息，mutex 保护队列，condition_variable 负责等待和唤醒。A 向第一个邮箱投递消息，B 取到消息后执行并向第二个邮箱投递，C 收到后执行。</p>
+<p>与 promise&#x2F;future 不同，这种通道可以多次收发消息，是生产者消费者模型的雏形。不过当前实现是无界、无关闭机制的教学队列。工程中需考虑容量上限、背压、超时、关闭和异常处理。</p>
+<h2 id="十二、方案对比"><a href="#十二、方案对比" class="headerlink" title="十二、方案对比"></a>十二、方案对比</h2><table>
+<thead>
+<tr>
+<th>方案</th>
+<th>最低标准或平台</th>
+<th>核心思想</th>
+<th>常见场景</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Atomic 自旋</td>
+<td>C++11</td>
+<td>检查共享状态</td>
+<td>短等待、原子状态</td>
+</tr>
+<tr>
+<td>Atomic wait</td>
+<td>C++20</td>
+<td>等待状态变化</td>
+<td>单变量状态同步</td>
+</tr>
+<tr>
+<td>Condition variable</td>
+<td>C++11</td>
+<td>等通知并检查条件</td>
+<td>线程池、阻塞队列</td>
+</tr>
+<tr>
+<td>Binary semaphore</td>
+<td>C++20</td>
+<td>获取许可</td>
+<td>限流、顺序依赖</td>
+</tr>
+<tr>
+<td>POSIX semaphore</td>
+<td>Linux&#x2F;POSIX</td>
+<td>P&#x2F;V 操作</td>
+<td>系统编程</td>
+</tr>
+<tr>
+<td>Barrier</td>
+<td>C++20</td>
+<td>等待阶段参与者</td>
+<td>多阶段并行计算</td>
+</tr>
+<tr>
+<td>Latch</td>
+<td>C++20</td>
+<td>一次性倒计时</td>
+<td>初始化、任务完成</td>
+</tr>
+<tr>
+<td>Promise&#x2F;Future</td>
+<td>C++11</td>
+<td>等待异步结果</td>
+<td>异步任务</td>
+</tr>
+<tr>
+<td>Channel</td>
+<td>C++11</td>
+<td>消息传递</td>
+<td>任务队列、跨线程通信</td>
+</tr>
+</tbody></table>
+<p>没有绝对最快的方案。自旋在长期等待时会浪费 CPU，阻塞等待可能存在休眠和唤醒开销，实际性能还受线程调度、竞争程度及硬件影响。力扣运行时间不能作为严谨的性能基准。</p>
+<p>所有代码均针对本题的单次调用及正常完成假设；真实服务需要处理任务失败、取消、生命周期与关闭机制。</p>
+<h2 id="参考资料"><a href="#参考资料" class="headerlink" title="参考资料"></a>参考资料</h2><ul>
+<li><a target="_blank" rel="noopener" href="https://en.cppreference.com/w/cpp/atomic/memory_order">cppreference: memory_order</a></li>
+<li><a target="_blank" rel="noopener" href="https://en.cppreference.com/w/cpp/atomic/atomic/wait">cppreference: atomic::wait</a></li>
+<li><a target="_blank" rel="noopener" href="https://en.cppreference.com/w/cpp/thread/condition_variable/wait">cppreference: condition_variable::wait</a></li>
+<li><a target="_blank" rel="noopener" href="https://en.cppreference.com/w/cpp/thread/counting_semaphore">cppreference: semaphore</a></li>
+<li><a target="_blank" rel="noopener" href="https://en.cppreference.com/w/cpp/thread/barrier">cppreference: barrier</a></li>
+<li><a target="_blank" rel="noopener" href="https://en.cppreference.com/w/cpp/thread/latch">cppreference: latch</a></li>
+<li><a target="_blank" rel="noopener" href="https://en.cppreference.com/w/cpp/thread/promise">cppreference: promise</a></li>
+<li><a target="_blank" rel="noopener" href="https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#S-concurrency">C++ Core Guidelines: Concurrency</a></li>
+</ul>
+
+        
+        <br />
+        <div id="comment-container">
+        </div>
+        <div id="disqus_thread"></div>
+        <div id="lv-container"></div>
+        <div class="giscus"></div>
+    </div>
+</div>
+
+    </div>
+</div>
+
+
+<footer class="footer">
+    <ul class="list-inline text-center">
+        
+        
+
+        
+
+        
+
+        
+
+        
+
+    </ul>
+    
+    
+        <p class="visit-stats" aria-label="全站访问统计">
+    <span class="visit-stat" title="由不蒜子提供的去重访客估算">
+        <span class="visit-stat-label">全站访客（估算）</span>
+        <strong id="busuanzi_value_site_uv" aria-live="polite">—</strong>
+    </span>
+    <span class="visit-stat">
+        <span class="visit-stat-label">全站浏览量</span>
+        <span><strong id="busuanzi_value_site_pv" aria-live="polite">—</strong> 次</span>
+    </span>
+</p>
+
+    
+    <p>Created By <a target="_blank" rel="noopener" href="https://hexo.io/">Hexo</a>  Theme <a target="_blank" rel="noopener" href="https://github.com/aircloud/hexo-theme-aircloud">AirCloud</a></p>
+</footer>
+
+
+
+
+</body>
+
+<script>
+    // We expose some of the variables needed by the front end
+    window.hexo_search_path = "search.json"
+    window.hexo_root = "/"
+    window.isPost = true
+</script>
+
+<script src="/js/index.js"></script>
+
+<script data-site-url="https://yuexihuanchen.github.io">
+    if (location.origin === new URL(document.currentScript.dataset.siteUrl).origin) {
+        const counter = document.createElement('script');
+        counter.src = 'https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js';
+        document.head.appendChild(counter);
+    }
+</script>
+
+
+
+
+
+
+</html>
