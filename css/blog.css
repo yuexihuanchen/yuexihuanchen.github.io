@@ -464,6 +464,32 @@ body.blog-site {
     border-radius: 6px;
 }
 
+/* Two-column project screenshot gallery */
+.project-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin: 1.3em 0 1.6em;
+}
+
+.project-gallery figure {
+    margin: 0;
+}
+
+.project-gallery img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    margin: 0 !important;
+}
+
+.project-gallery figcaption {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+}
+
 /* Prev / Next post navigation cards */
 .post-pager {
     display: grid;
@@ -1125,6 +1151,7 @@ body.blog-site {
     .blog-home .post-preview .post-info { grid-row: 2; }
     .post-pager { grid-template-columns: minmax(0, 1fr); }
     .post-pager-next { text-align: left; }
+    .project-gallery { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {
