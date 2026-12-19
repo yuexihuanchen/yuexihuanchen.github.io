@@ -1,29 +1,26 @@
 <!DOCTYPE html>
 <html lang=zh-CN>
 <head>
+    
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta property="og:description" content="">
-    <meta property="og:type" content="website">
-    <meta name="description" content="">
-    <meta name="keyword"  content="">
+    <meta property="og:title" content="2097. 合法重新排列数对｜欧拉路径与 Hierholzer 算法 - yuexihuachen">
+    <meta property="og:description" content="一、题目描述原题链接：2097. 合法重新排列数对 给定若干数对 [start, end]，重新排列它们，使前一个数对的终点等于后一个数对的起点。每个数对恰好使用一次，返回任意合法排列。题目保证有解。 12输入：pairs = [[1,2],[1,3],[2,1]]输出：[[1,">
+    <meta property="og:type" content="article">
+    <meta name="description" content="一、题目描述原题链接：2097. 合法重新排列数对 给定若干数对 [start, end]，重新排列它们，使前一个数对的终点等于后一个数对的起点。每个数对恰好使用一次，返回任意合法排列。题目保证有解。 12输入：pairs = [[1,2],[1,3],[2,1]]输出：[[1,">
+    <meta name="keywords" content="yuexihuachen,技术博客,C++,Java,Spring Boot,LeetCode,算法,AI Agent">
+    <link rel="icon" type="image/png" href="/img/favicon.png">
     <link rel="shortcut icon" href="/img/favicon.ico">
 
-    <title>
-        
-        2097. 合法重新排列数对｜欧拉路径与 Hierholzer 算法 - yuexihuachen
-        
-    </title>
+    <title>2097. 合法重新排列数对｜欧拉路径与 Hierholzer 算法 - yuexihuachen</title>
 
     <!-- Custom CSS -->
     
 <link rel="stylesheet" href="/css/aircloud.css">
 
-    <link rel="stylesheet" href="/css/blog.css?v=20261127-6">
+    <link rel="stylesheet" href="/css/blog.css?v=20261219-2">
     
-<link rel="stylesheet" href="/css/gitment.css">
-
     <!--<link rel="stylesheet" href="https://imsun.github.io/gitment/style/default.css">-->
     <link href="//at.alicdn.com/t/font_620856_28hi1hpxx24.css" rel="stylesheet" type="text/css">
     <!-- ga & ba script hoook -->
@@ -52,6 +49,10 @@
 </div>
 
 
+<div class="index-about">
+    <i> 代码、算法与系统工程札记 </i>
+</div>
+
 
 <div class="index-container">
     
@@ -64,6 +65,9 @@
         </div>
         <div class="name">
             <i>yuexihuachen</i>
+            
+            <p class="sidebar-subtitle">代码、算法与系统工程札记</p>
+            
         </div>
     </div>
     <div class="contents" id="nav-content">
@@ -89,6 +93,11 @@
                 <a href="/archives" >
                     <i class="iconfont icon-guidang2"></i>
                     <span>归档</span>
+                </a>
+            </li>
+            <li >
+                <a href="/projects/" >
+                    <span>项目</span>
                 </a>
             </li>
             <li>
@@ -142,6 +151,10 @@
 </div>
 
         
+        <div class="index-about-mobile">
+            <i> 代码、算法与系统工程札记 </i>
+        </div>
+        
     </div>
     
     <div class="index-middle blog-content">
@@ -149,13 +162,16 @@
         
 
 
+
+
 <div class="post-container">
-    <div class="post-title">
+    <h1 class="post-title">
         2097. 合法重新排列数对｜欧拉路径与 Hierholzer 算法
-    </div>
+    </h1>
 
     <div class="post-meta">
         <span class="attr">发布于：<span>2026-12-06 00:00:00</span></span>
+        <span class="attr">约 1598 字 · 阅读约 5 分钟</span>
         
         <span class="attr">标签：/
         
@@ -175,7 +191,7 @@
         
         <span class="attr">本文浏览 <strong id="busuanzi_value_page_pv" aria-live="polite">—</strong> 次</span>
         
-            <span class="attr"><a href="/leetcode/">力扣每日一题</a></span>
+            <span class="attr"><a class="post-category-badge" href="/leetcode/">力扣每日一题</a></span>
         
     </div>
     <div class="post-content ">
@@ -374,6 +390,22 @@
 <p><strong>记忆口诀：有路就走，走过删边；无路回溯，记录答案；最后反转，一笔画完。</strong></p>
 
         
+        <nav class="post-pager" aria-label="文章导航">
+            
+            <a class="post-pager-item post-pager-prev" href="/2026/12/06/leetcode-1114/" rel="prev">
+                <span class="post-pager-label">← 上一篇</span>
+                <span class="post-pager-title">LeetCode 1114. 按序打印：深入理解 C++ 多线程同步的九种实现</span>
+            </a>
+            
+            
+            <a class="post-pager-item post-pager-next" href="/2026/12/03/leetcode261203/" rel="next">
+                <span class="post-pager-label">下一篇 →</span>
+                <span class="post-pager-title">力扣 1203. 项目管理（分组拓扑排序）</span>
+            </a>
+            
+        </nav>
+        
+        
         <br />
         <div id="comment-container">
         </div>
@@ -397,6 +429,14 @@
         
 
         
+        <li>
+            <a target="_blank"  href="https://github.com/yuexihuanchen">
+                            <span class="fa-stack fa-lg">
+                                <i class="iconfont icon-github"></i>
+                            </span>
+            </a>
+        </li>
+        
 
         
 
@@ -404,6 +444,7 @@
     
     
         <p class="visit-stats" aria-label="全站访问统计">
+    
     <span class="visit-stat" title="由不蒜子提供的去重访客估算">
         <span class="visit-stat-label">全站访客（估算）</span>
         <strong id="busuanzi_value_site_uv" aria-live="polite">—</strong>
@@ -432,11 +473,28 @@
 
 <script src="/js/index.js"></script>
 
+
+
+<script src="/js/post-enhance.js" defer></script>
+
+
 <script data-site-url="https://yuexihuanchen.github.io">
     if (location.origin === new URL(document.currentScript.dataset.siteUrl).origin) {
         const counter = document.createElement('script');
         counter.src = 'https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js';
         document.head.appendChild(counter);
+    } else {
+        const note = '本地预览不加载不蒜子统计，部署到 GitHub Pages 后自动显示';
+        document.querySelectorAll('.visit-stats').forEach((el) => {
+            if (!el.querySelector('.visit-stats-local-hint')) {
+                const hint = document.createElement('span');
+                hint.className = 'visit-stats-local-hint';
+                hint.textContent = note;
+                el.appendChild(hint);
+            }
+        });
+        const pagePv = document.getElementById('busuanzi_value_page_pv');
+        if (pagePv) pagePv.title = note;
     }
 </script>
 

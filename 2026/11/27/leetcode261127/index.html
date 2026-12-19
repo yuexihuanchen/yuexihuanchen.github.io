@@ -1,29 +1,26 @@
 <!DOCTYPE html>
 <html lang=zh-CN>
 <head>
+    
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta property="og:description" content="">
-    <meta property="og:type" content="website">
-    <meta name="description" content="">
-    <meta name="keyword"  content="">
+    <meta property="og:title" content="力扣 3946. 购买最多物品数目 I - yuexihuachen">
+    <meta property="og:description" content="购买最多物品数目 算法标签： 0-1 背包、贪心、枚举、因子与倍数核心思想： 首次购买用 0-1 背包，重复购买用贪心，最后枚举预算分配。 一、题目描述给定一个二维整数数组 items，其中： items[i] = [factor_i, price_i] factor_i：第 i">
+    <meta property="og:type" content="article">
+    <meta name="description" content="购买最多物品数目 算法标签： 0-1 背包、贪心、枚举、因子与倍数核心思想： 首次购买用 0-1 背包，重复购买用贪心，最后枚举预算分配。 一、题目描述给定一个二维整数数组 items，其中： items[i] = [factor_i, price_i] factor_i：第 i">
+    <meta name="keywords" content="yuexihuachen,技术博客,C++,Java,Spring Boot,LeetCode,算法,AI Agent">
+    <link rel="icon" type="image/png" href="/img/favicon.png">
     <link rel="shortcut icon" href="/img/favicon.ico">
 
-    <title>
-        
-        力扣 3946. 购买最多物品数目 I - yuexihuachen
-        
-    </title>
+    <title>力扣 3946. 购买最多物品数目 I - yuexihuachen</title>
 
     <!-- Custom CSS -->
     
 <link rel="stylesheet" href="/css/aircloud.css">
 
-    <link rel="stylesheet" href="/css/blog.css?v=20261127-6">
+    <link rel="stylesheet" href="/css/blog.css?v=20261219-2">
     
-<link rel="stylesheet" href="/css/gitment.css">
-
     <!--<link rel="stylesheet" href="https://imsun.github.io/gitment/style/default.css">-->
     <link href="//at.alicdn.com/t/font_620856_28hi1hpxx24.css" rel="stylesheet" type="text/css">
     <!-- ga & ba script hoook -->
@@ -52,6 +49,10 @@
 </div>
 
 
+<div class="index-about">
+    <i> 代码、算法与系统工程札记 </i>
+</div>
+
 
 <div class="index-container">
     
@@ -64,6 +65,9 @@
         </div>
         <div class="name">
             <i>yuexihuachen</i>
+            
+            <p class="sidebar-subtitle">代码、算法与系统工程札记</p>
+            
         </div>
     </div>
     <div class="contents" id="nav-content">
@@ -89,6 +93,11 @@
                 <a href="/archives" >
                     <i class="iconfont icon-guidang2"></i>
                     <span>归档</span>
+                </a>
+            </li>
+            <li >
+                <a href="/projects/" >
+                    <span>项目</span>
                 </a>
             </li>
             <li>
@@ -142,6 +151,10 @@
 </div>
 
         
+        <div class="index-about-mobile">
+            <i> 代码、算法与系统工程札记 </i>
+        </div>
+        
     </div>
     
     <div class="index-middle blog-content">
@@ -149,33 +162,36 @@
         
 
 
+
+
 <div class="post-container">
-    <div class="post-title">
+    <h1 class="post-title">
         力扣 3946. 购买最多物品数目 I
-    </div>
+    </h1>
 
     <div class="post-meta">
         <span class="attr">发布于：<span>2026-11-27 12:57:57</span></span>
+        <span class="attr">约 2490 字 · 阅读约 8 分钟</span>
         
         <span class="attr">标签：/
-        
-        <a class="tag" href="/tags/#0-1 背包" title="0-1 背包">0-1 背包</a>
-        <span>/</span>
         
         <a class="tag" href="/tags/#贪心" title="贪心">贪心</a>
         <span>/</span>
         
-        <a class="tag" href="/tags/#枚举" title="枚举">枚举</a>
+        <a class="tag" href="/tags/#因子与倍数" title="因子与倍数">因子与倍数</a>
         <span>/</span>
         
-        <a class="tag" href="/tags/#因子与倍数" title="因子与倍数">因子与倍数</a>
+        <a class="tag" href="/tags/#0-1 背包" title="0-1 背包">0-1 背包</a>
+        <span>/</span>
+        
+        <a class="tag" href="/tags/#枚举" title="枚举">枚举</a>
         <span>/</span>
         
         </span>
         
         <span class="attr">本文浏览 <strong id="busuanzi_value_page_pv" aria-live="polite">—</strong> 次</span>
         
-            <span class="attr"><a href="/leetcode/">力扣每日一题</a></span>
+            <span class="attr"><a class="post-category-badge" href="/leetcode/">力扣每日一题</a></span>
         
     </div>
     <div class="post-content ">
@@ -471,6 +487,22 @@
 <h2 id="十、完整代码"><a href="#十、完整代码" class="headerlink" title="十、完整代码"></a>十、完整代码</h2><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">Solution</span> &#123;</span><br><span class="line"><span class="keyword">public</span>:</span><br><span class="line">    <span class="function"><span class="type">int</span> <span class="title">maximumSaleItems</span><span class="params">(vector&lt;vector&lt;<span class="type">int</span>&gt;&gt;&amp; items, <span class="type">int</span> budget)</span> </span>&#123;</span><br><span class="line">        <span class="type">const</span> <span class="type">int</span> n = items.<span class="built_in">size</span>();</span><br><span class="line"></span><br><span class="line">        <span class="comment">// w[i]：首次购买物品 i 后，能够获得的物品总数</span></span><br><span class="line">        <span class="comment">// 包括自己购买的 1 件，以及其他物品赠送的免费物品</span></span><br><span class="line">        <span class="function">vector&lt;<span class="type">int</span>&gt; <span class="title">w</span><span class="params">(n)</span></span>;</span><br><span class="line"></span><br><span class="line">        <span class="type">int</span> maxfactor = <span class="number">0</span>;</span><br><span class="line">        <span class="type">int</span> minprice = INT_MAX;</span><br><span class="line"></span><br><span class="line">        <span class="comment">// umii[f]：factor 等于 f 的物品有多少种（按下标计数）</span></span><br><span class="line">        unordered_map&lt;<span class="type">int</span>, <span class="type">int</span>&gt; umii;</span><br><span class="line"></span><br><span class="line">        <span class="keyword">for</span> (<span class="keyword">auto</span>&amp; it : items) &#123;</span><br><span class="line">            maxfactor = <span class="built_in">max</span>(maxfactor, it[<span class="number">0</span>]);</span><br><span class="line">            minprice = <span class="built_in">min</span>(minprice, it[<span class="number">1</span>]);</span><br><span class="line">            umii[it[<span class="number">0</span>]]++;</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="comment">// 1. 计算每种物品首次购买的收益</span></span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; n; i++) &#123;</span><br><span class="line">            <span class="type">int</span> fac = items[i][<span class="number">0</span>];</span><br><span class="line">            <span class="comment">// 枚举当前 factor 的所有倍数</span></span><br><span class="line">            <span class="type">int</span> id = <span class="number">1</span>;</span><br><span class="line">            <span class="keyword">while</span> (id * fac &lt;= maxfactor) &#123;</span><br><span class="line">                <span class="comment">// 如果存在 factor = id * fac 的物品</span></span><br><span class="line">                <span class="comment">// 那么这些物品都可以免费获得</span></span><br><span class="line">                <span class="comment">// 同一个 factor 可能对应多个物品，因此要加上数量</span></span><br><span class="line">                <span class="keyword">if</span> (umii.<span class="built_in">find</span>(id * fac) != umii.<span class="built_in">end</span>())</span><br><span class="line">                    w[i] += umii[id * fac];</span><br><span class="line">                id++;</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;</span><br><span class="line"></span><br><span class="line">        <span class="comment">// 2. 0-1 背包</span></span><br><span class="line">        <span class="comment">// dp[i][j]：只考虑前 i 种物品，</span></span><br><span class="line">        <span class="comment">// 首次购买花费不超过 j 时，能够获得的最大物品数量</span></span><br><span class="line">        vector&lt;vector&lt;<span class="type">int</span>&gt;&gt; <span class="built_in">dp</span>(n + <span class="number">1</span>, <span class="built_in">vector</span>&lt;<span class="type">int</span>&gt;(budget + <span class="number">1</span>));</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; n; i++) &#123;</span><br><span class="line">            <span class="keyword">for</span> (<span class="type">int</span> j = <span class="number">0</span>; j &lt;= budget; j++) &#123;</span><br><span class="line">                <span class="comment">// 选择一：不首次购买当前物品</span></span><br><span class="line">                <span class="comment">// 直接继承上一行的最优结果</span></span><br><span class="line">                dp[i + <span class="number">1</span>][j] = dp[i][j];</span><br><span class="line"></span><br><span class="line">                <span class="comment">// 选择二：首次购买当前物品</span></span><br><span class="line">                <span class="comment">// 花费 price，获得 w[i] 件物品</span></span><br><span class="line">                <span class="comment">// 从上一行转移，保证每种物品的首次购买只计算一次</span></span><br><span class="line">                <span class="keyword">if</span> (j &gt;= items[i][<span class="number">1</span>])</span><br><span class="line">                    dp[i + <span class="number">1</span>][j] =</span><br><span class="line">                        <span class="built_in">max</span>(dp[i + <span class="number">1</span>][j], dp[i][j - items[i][<span class="number">1</span>]] + w[i]);</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;</span><br><span class="line"></span><br><span class="line">        <span class="comment">// 3. 处理剩余预算</span></span><br><span class="line">        <span class="comment">// 首次购买阶段预留 i 元</span></span><br><span class="line">        <span class="comment">// 剩余预算全部用于购买最便宜的物品</span></span><br><span class="line">        <span class="type">int</span> ans = <span class="number">0</span>;</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt;= budget; i++) &#123;</span><br><span class="line">            <span class="comment">// 剩余预算能够额外购买的物品数量</span></span><br><span class="line">            <span class="type">int</span> plus = (budget - i) / minprice;</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">            <span class="comment">// 首次购买收益 + 后续重复购买收益</span></span><br><span class="line">            ans = <span class="built_in">max</span>(ans, dp[n][i] + plus);</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="keyword">return</span> ans;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
 
         
+        <nav class="post-pager" aria-label="文章导航">
+            
+            <a class="post-pager-item post-pager-prev" href="/2026/11/28/leetcode261128/" rel="prev">
+                <span class="post-pager-label">← 上一篇</span>
+                <span class="post-pager-title">力扣 3947. 购买最多物品数目 II</span>
+            </a>
+            
+            
+            <a class="post-pager-item post-pager-next" href="/2026/11/13/cpp-thread-joinable-after-exit/" rel="next">
+                <span class="post-pager-label">下一篇 →</span>
+                <span class="post-pager-title">线程函数已经结束，为什么 joinable() 还是 true？</span>
+            </a>
+            
+        </nav>
+        
+        
         <br />
         <div id="comment-container">
         </div>
@@ -494,6 +526,14 @@
         
 
         
+        <li>
+            <a target="_blank"  href="https://github.com/yuexihuanchen">
+                            <span class="fa-stack fa-lg">
+                                <i class="iconfont icon-github"></i>
+                            </span>
+            </a>
+        </li>
+        
 
         
 
@@ -501,6 +541,7 @@
     
     
         <p class="visit-stats" aria-label="全站访问统计">
+    
     <span class="visit-stat" title="由不蒜子提供的去重访客估算">
         <span class="visit-stat-label">全站访客（估算）</span>
         <strong id="busuanzi_value_site_uv" aria-live="polite">—</strong>
@@ -529,11 +570,28 @@
 
 <script src="/js/index.js"></script>
 
+
+
+<script src="/js/post-enhance.js" defer></script>
+
+
 <script data-site-url="https://yuexihuanchen.github.io">
     if (location.origin === new URL(document.currentScript.dataset.siteUrl).origin) {
         const counter = document.createElement('script');
         counter.src = 'https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js';
         document.head.appendChild(counter);
+    } else {
+        const note = '本地预览不加载不蒜子统计，部署到 GitHub Pages 后自动显示';
+        document.querySelectorAll('.visit-stats').forEach((el) => {
+            if (!el.querySelector('.visit-stats-local-hint')) {
+                const hint = document.createElement('span');
+                hint.className = 'visit-stats-local-hint';
+                hint.textContent = note;
+                el.appendChild(hint);
+            }
+        });
+        const pagePv = document.getElementById('busuanzi_value_page_pv');
+        if (pagePv) pagePv.title = note;
     }
 </script>
 
