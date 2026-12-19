@@ -17,6 +17,7 @@
 
 .nav a:focus-visible,
 .nav #search:focus-visible,
+.nav-snow-toggle:focus-visible,
 .site-nav-toggle button:focus-visible,
 .blog-home :is(a, button):focus-visible,
 .post-pager-item:focus-visible,
@@ -31,6 +32,11 @@
 .blog-home a:active h3 {
     color: #395d44;
     text-decoration: underline;
+}
+
+body.blog-site {
+    margin-left: 0 !important;
+    overflow-x: hidden;
 }
 
 /* Color & surface tokens */
@@ -826,6 +832,44 @@
     font-size: 12.5px;
 }
 
+/* Winter snowfall canvas & sidebar toggle */
+.snow-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 40;
+}
+
+.nav-snow-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #535350;
+    font-size: 15px;
+    line-height: 1.5;
+    cursor: pointer;
+    transition: color 180ms ease;
+}
+
+.nav-snow-toggle svg {
+    flex-shrink: 0;
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms ease;
+}
+
+.nav-snow-toggle:hover,
+.nav-snow-toggle.is-active {
+    color: var(--accent);
+}
+
+.nav-snow-toggle.is-active svg {
+    transform: rotate(30deg);
+}
+
 /* Pixel orbits hero banner */
 .pixel-orbits {
     position: relative;
@@ -1062,11 +1106,13 @@
         box-shadow: none;
     }
     .blog-site .nav { padding-top: 4px; }
-    .sidebar-subtitle { display: none; }
+    .sidebar-subtitle,
+    .blog-site .index-about-mobile { display: none; }
     .blog-home-heading { min-height: 74px; }
     .blog-site .blog-content { padding: 24px 20px 32px; }
     .pixel-cat { width: 49px; }
     .pixel-orbits { aspect-ratio: 9 / 4; }
+    .nav-snow-toggle { min-height: 44px; }
     .blog-home .visit-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .blog-home .visit-stats .visit-stat:first-child { grid-column: 1 / -1; }
     .article-radar-body:has(.article-radar-chart) { grid-template-columns: minmax(0, 1fr); }
@@ -1096,7 +1142,8 @@
 
     .post-pager-item,
     .blog-home .post-preview,
-    .code-copy-btn {
+    .code-copy-btn,
+    .nav-snow-toggle svg {
         transition: none;
     }
 }
