@@ -19,7 +19,12 @@
     
 <link rel="stylesheet" href="/css/aircloud.css">
 
-    <link rel="stylesheet" href="/css/blog.css?v=20261219-6">
+    <link rel="stylesheet" href="/css/blog.css?v=20261220-4">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&amp;text=%E5%8D%81%E5%85%AD%E5%B9%B4%E5%90%8E%EF%BC%8C%E5%9C%A8%E6%AD%A4%E9%87%8D%E4%BC%9A%E5%A4%AB%E5%A6%BB%E6%83%85%E6%B7%B1%E5%8B%BF%E5%A4%B1%E4%BF%A1%E7%BA%A6%E3%80%82&amp;display=swap">
+    
     
     <!--<link rel="stylesheet" href="https://imsun.github.io/gitment/style/default.css">-->
     <link href="//at.alicdn.com/t/font_620856_28hi1hpxx24.css" rel="stylesheet" type="text/css">
@@ -182,10 +187,37 @@
             </svg>
         </button>
     </header>
-    <figure class="pixel-orbits">
-    <canvas width="320" height="120" role="img" aria-label="像素星空，三颗行星环绕一颗金色恒星">像素星空，三颗行星环绕一颗金色恒星。</canvas>
-    <button class="pixel-orbits-toggle" type="button" aria-label="暂停行星动画" hidden>
-        <span aria-hidden="true"></span>
+    <figure class="hero-wuxia is-revealing" id="hero-wuxia">
+    <div class="hero-wuxia-stage" role="img" aria-label="水墨武侠：断臂杨过左手紧握玄铁重剑，与神雕伫立云崖风暴之中" title="点击重放剑意与题字动效">
+        <div class="hero-wuxia-parallax">
+            <img
+                class="hero-wuxia-art"
+                src="/img/hero/yangguo-condor.jpg"
+                alt="水墨武侠：断臂杨过左手紧握玄铁重剑，与神雕伫立云崖风暴之中"
+                loading="eager"
+                fetchpriority="high"
+                decoding="async"
+            >
+        </div>
+        <div class="hero-wuxia-mist hero-wuxia-mist-back" aria-hidden="true"></div>
+        <div class="hero-wuxia-mist hero-wuxia-mist-front" aria-hidden="true"></div>
+        <div class="hero-wuxia-sheen" aria-hidden="true"></div>
+        <canvas class="hero-wuxia-canvas" aria-hidden="true"></canvas>
+        <div class="hero-wuxia-vignette" aria-hidden="true"></div>
+        <div class="hero-wuxia-flash" aria-hidden="true"></div>
+    </div>
+    <figcaption class="hero-wuxia-caption">
+        <span class="hero-wuxia-line hero-wuxia-line-1">十六年后，在此重会，</span>
+        <span class="hero-wuxia-line hero-wuxia-line-2">夫妻情深，勿失信约。</span>
+    </figcaption>
+    <button class="hero-wuxia-toggle" type="button" aria-label="暂停画面动效" aria-pressed="false">
+        <svg class="icon-pause" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="currentColor">
+            <rect x="3.5" y="2.5" width="3" height="11" rx="0.8"/>
+            <rect x="9.5" y="2.5" width="3" height="11" rx="0.8"/>
+        </svg>
+        <svg class="icon-play" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="currentColor">
+            <path d="M4.2 2.6a.6.6 0 0 1 .9-.5l8.2 5.4a.6.6 0 0 1 0 1l-8.2 5.4a.6.6 0 0 1-.9-.5V2.6z"/>
+        </svg>
     </button>
 </figure>
 
@@ -1128,7 +1160,7 @@
 <script src="/js/blog-home.js" defer></script>
 
 
-<script src="/js/pixel-orbits.js" defer></script>
+<script src="/js/hero-wuxia.js" defer></script>
 
 
 
