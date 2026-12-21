@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang=zh-CN>
+<head>
+    
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta property="og:title" content="LeetCode 2060. 同源字符串检测｜双指针 + 记忆化搜索 - yuexihuachen">
+    <meta property="og:description" content="2060. 同源字符串检测 难度：困难 原题：LeetCode 2060. 同源字符串检测 核心算法：双指针 + 数字拆分 + 差值状态 + 记忆化 DFS 这道题看起来需要把两个编码字符串还原出来，再进行比较。但真正的突破口是：不必知道未知字符是什么，只需要知道还有多少个未知字">
+    <meta property="og:type" content="article">
+    <meta name="description" content="2060. 同源字符串检测 难度：困难 原题：LeetCode 2060. 同源字符串检测 核心算法：双指针 + 数字拆分 + 差值状态 + 记忆化 DFS 这道题看起来需要把两个编码字符串还原出来，再进行比较。但真正的突破口是：不必知道未知字符是什么，只需要知道还有多少个未知字">
+    <meta name="keywords" content="yuexihuachen,技术博客,C++,Java,Spring Boot,LeetCode,算法,AI Agent">
+    <link rel="icon" type="image/png" href="/img/favicon.png">
+    <link rel="shortcut icon" href="/img/favicon.ico">
+
+    <title>LeetCode 2060. 同源字符串检测｜双指针 + 记忆化搜索 - yuexihuachen</title>
+
+    <!-- Custom CSS -->
+    
+<link rel="stylesheet" href="/css/aircloud.css">
+
+    <link rel="stylesheet" href="/css/blog.css?v=20261220-4">
+    
+    
+    <!--<link rel="stylesheet" href="https://imsun.github.io/gitment/style/default.css">-->
+    <link href="//at.alicdn.com/t/font_620856_28hi1hpxx24.css" rel="stylesheet" type="text/css">
+    <!-- ga & ba script hoook -->
+    <script></script>
+
+    
+
+
+
+
+
+
+
+
+
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+<body class="blog-site">
+
+<div class="site-nav-toggle" id="site-nav-toggle">
+    <button type="button" aria-label="导航菜单" aria-controls="nav-content" aria-expanded="false">
+        <span class="btn-bar"></span>
+        <span class="btn-bar"></span>
+        <span class="btn-bar"></span>
+    </button>
+</div>
+
+
+<div class="index-about">
+    <i> 代码、算法与系统工程札记 </i>
+</div>
+
+
+<div class="index-container">
+    
+    <div class="index-left">
+        
+<div class="nav" id="nav">
+    <div class="avatar-name">
+        <div class="avatar ">
+            <img src="/img/avatar.jpg" alt="yuexihuachen 的头像" />
+        </div>
+        <div class="name">
+            <i>yuexihuachen</i>
+            
+            <p class="sidebar-subtitle">代码、算法与系统工程札记</p>
+            
+        </div>
+    </div>
+    <div class="contents" id="nav-content">
+        <ul>
+            <li >
+                <a href="/" >
+                    <i class="iconfont icon-shouye1"></i>
+                    <span>首页</span>
+                </a>
+            </li>
+            <li >
+                <a href="/leetcode/" >
+                    <span>力扣每日一题</span>
+                </a>
+            </li>
+            <li >
+                <a href="/tags" >
+                    <i class="iconfont icon-biaoqian1"></i>
+                    <span>标签</span>
+                </a>
+            </li>
+            <li >
+                <a href="/archives" >
+                    <i class="iconfont icon-guidang2"></i>
+                    <span>归档</span>
+                </a>
+            </li>
+            <li >
+                <a href="/projects/" >
+                    <span>项目</span>
+                </a>
+            </li>
+            <li>
+                <a target="_blank" rel="noopener" href="https://my-site-pink-iota.vercel.app/">
+                    <i class="iconfont icon-shoucang1" aria-hidden="true"></i>
+                    <span>数字花园</span>
+                </a>
+            </li>
+            <li >
+                <a href="/collect/" >
+                    <i class="iconfont icon-shoucang1"></i>
+                    <span>收藏</span>
+                </a>
+            </li>
+            <li >
+                <a href="/about/" >
+                    <i class="iconfont icon-guanyu2"></i>
+                    <span>关于</span>
+                </a>
+            </li>
+            
+            <li>
+                <button id="search" type="button">
+                    <i class="iconfont icon-sousuo1"></i>
+                    <span>搜索</span>
+                </button>
+            </li>
+            
+            <li>
+                <button id="snow-toggle" type="button" class="nav-snow-toggle" aria-pressed="true">
+                    <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+                        <path d="M8 1.5v13M2.37 4.75l11.26 6.5M13.63 4.75l-11.26 6.5"/>
+                        <path d="M6.4 3L8 4.4 9.6 3M6.4 13L8 11.6 9.6 13"/>
+                    </svg>
+                    <span class="snow-toggle-label">飘雪：开</span>
+                </button>
+            </li>
+        </ul>
+    </div>
+    
+        <div id="toc" class="toc-article">
+    <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#2060-%E5%90%8C%E6%BA%90%E5%AD%97%E7%AC%A6%E4%B8%B2%E6%A3%80%E6%B5%8B"><span class="toc-text">2060. 同源字符串检测</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E9%A2%98%E7%9B%AE%E6%8F%8F%E8%BF%B0"><span class="toc-text">一、题目描述</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E4%B8%BA%E4%BB%80%E4%B9%88%E6%99%AE%E9%80%9A%E5%8F%8C%E6%8C%87%E9%92%88%E4%B8%8D%E5%A4%9F%EF%BC%9F"><span class="toc-text">二、为什么普通双指针不够？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E6%A0%B8%E5%BF%83%E6%80%9D%E6%83%B3%EF%BC%9A%E6%8A%8A%E6%95%B0%E5%AD%97%E7%9C%8B%E6%88%90%E9%80%9A%E9%85%8D%E7%AC%A6"><span class="toc-text">三、核心思想：把数字看成通配符</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%94%9F%E6%B4%BB%E7%B1%BB%E6%AF%94%EF%BC%9A%E4%B8%A4%E4%B8%AA%E4%BA%BA%E8%B5%B0%E6%A0%BC%E5%AD%90"><span class="toc-text">生活类比：两个人走格子</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E8%AE%BE%E8%AE%A1%E4%B8%89%E7%BB%B4-DP-%E7%8A%B6%E6%80%81"><span class="toc-text">四、设计三维 DP 状态</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E4%BA%94%E7%A7%8D%E7%8A%B6%E6%80%81%E8%BD%AC%E7%A7%BB"><span class="toc-text">五、五种状态转移</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E8%A7%A3%E6%9E%90-s1-%E7%9A%84%E6%95%B0%E5%AD%97"><span class="toc-text">1. 解析 s1 的数字</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E8%A7%A3%E6%9E%90-s2-%E7%9A%84%E6%95%B0%E5%AD%97"><span class="toc-text">2. 解析 s2 的数字</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-s1-%E7%9A%84%E5%AD%97%E6%AF%8D%E6%B6%88%E8%80%97-s2-%E7%9A%84%E6%9C%AA%E7%9F%A5%E5%AD%97%E7%AC%A6"><span class="toc-text">3. s1 的字母消耗 s2 的未知字符</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-s2-%E7%9A%84%E5%AD%97%E6%AF%8D%E6%B6%88%E8%80%97-s1-%E7%9A%84%E6%9C%AA%E7%9F%A5%E5%AD%97%E7%AC%A6"><span class="toc-text">4. s2 的字母消耗 s1 的未知字符</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-%E5%8F%8C%E6%96%B9%E5%AF%B9%E9%BD%90%EF%BC%8C%E7%9B%B4%E6%8E%A5%E6%AF%94%E8%BE%83%E5%AD%97%E6%AF%8D"><span class="toc-text">5. 双方对齐，直接比较字母</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%8A%B6%E6%80%81%E8%BD%AC%E7%A7%BB%E5%9B%BE"><span class="toc-text">状态转移图</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E3%80%81%E6%89%8B%E5%8A%A8%E6%A8%A1%E6%8B%9F%E4%B8%80%E6%AC%A1-DFS"><span class="toc-text">六、手动模拟一次 DFS</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%83%E3%80%81%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81%E8%AE%B0%E5%BF%86%E5%8C%96%E6%90%9C%E7%B4%A2%EF%BC%9F"><span class="toc-text">七、为什么需要记忆化搜索？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AB%E3%80%81%E5%AE%8C%E6%95%B4-C-23-%E4%BB%A3%E7%A0%81%EF%BC%88%E9%80%90%E6%AE%B5%E6%B3%A8%E9%87%8A%EF%BC%89"><span class="toc-text">八、完整 C++23 代码（逐段注释）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BB%A3%E7%A0%81%E4%B8%AD%E5%80%BC%E5%BE%97%E6%8E%8C%E6%8F%A1%E7%9A%84-C-%E6%8A%80%E5%B7%A7"><span class="toc-text">代码中值得掌握的 C++ 技巧</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B9%9D%E3%80%81%E5%A4%8D%E6%9D%82%E5%BA%A6%E5%88%86%E6%9E%90"><span class="toc-text">九、复杂度分析</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%81%E3%80%81%E6%80%BB%E7%BB%93"><span class="toc-text">十、总结</span></a></li></ol></li></ol>
+</div>
+    
+</div>
+
+
+<div class="search-field" id="search-field">
+    <div class="search-bg" id="search-bg"></div>
+    <div class="search-container">
+        <div class="search-input">
+            <span id="esc-search"> <i class="icon-fanhui iconfont"></i></span>
+            <input id="search-input" aria-label="搜索"/>
+            <span id="begin-search">搜索</span>
+        </div>
+        <div class="search-result-container" id="search-result-container">
+
+        </div>
+    </div>
+</div>
+
+        
+        <div class="index-about-mobile">
+            <i> 代码、算法与系统工程札记 </i>
+        </div>
+        
+    </div>
+    
+    <div class="index-middle blog-content">
+        <!-- Main Content -->
+        
+
+
+
+
+<div class="post-container">
+    <h1 class="post-title">
+        LeetCode 2060. 同源字符串检测｜双指针 + 记忆化搜索
+    </h1>
+
+    <div class="post-meta">
+        <span class="attr">发布于：<span>2026-12-21 14:00:00</span></span>
+        <span class="attr">约 3642 字 · 阅读约 11 分钟</span>
+        
+        <span class="attr">标签：/
+        
+        <a class="tag" href="/tags/#C++" title="C++">C++</a>
+        <span>/</span>
+        
+        <a class="tag" href="/tags/#字符串" title="字符串">字符串</a>
+        <span>/</span>
+        
+        <a class="tag" href="/tags/#动态规划" title="动态规划">动态规划</a>
+        <span>/</span>
+        
+        <a class="tag" href="/tags/#记忆化搜索" title="记忆化搜索">记忆化搜索</a>
+        <span>/</span>
+        
+        <a class="tag" href="/tags/#DFS" title="DFS">DFS</a>
+        <span>/</span>
+        
+        <a class="tag" href="/tags/#双指针" title="双指针">双指针</a>
+        <span>/</span>
+        
+        </span>
+        
+        <span class="attr">本文浏览 <strong id="busuanzi_value_page_pv" aria-live="polite">—</strong> 次</span>
+        
+            <span class="attr"><a class="post-category-badge" href="/leetcode/">力扣每日一题</a></span>
+        
+    </div>
+    <div class="post-content ">
+        <h1 id="2060-同源字符串检测"><a href="#2060-同源字符串检测" class="headerlink" title="2060. 同源字符串检测"></a>2060. 同源字符串检测</h1><ul>
+<li>难度：困难</li>
+<li>原题：<a target="_blank" rel="noopener" href="https://leetcode.cn/problems/check-if-an-original-string-exists-given-two-encoded-strings/">LeetCode 2060. 同源字符串检测</a></li>
+<li>核心算法：双指针 + 数字拆分 + 差值状态 + 记忆化 DFS</li>
+</ul>
+<p>这道题看起来需要把两个编码字符串还原出来，再进行比较。但真正的突破口是：<strong>不必知道未知字符是什么，只需要知道还有多少个未知字符没有匹配。</strong></p>
+<span id="more"></span>
+
+<h2 id="一、题目描述"><a href="#一、题目描述" class="headerlink" title="一、题目描述"></a>一、题目描述</h2><p>一个由小写英文字母组成的原字符串，可以先分成若干非空子串，再把其中任意一些子串替换成它们的长度，最后拼接为编码字符串。给定两个编码字符串 <code>s1</code> 和 <code>s2</code>，判断是否存在一个原字符串，可以分别编码为这两个字符串。</p>
+<p>数据范围：</p>
+<ul>
+<li><code>1 &lt;= s1.length, s2.length &lt;= 40</code></li>
+<li>字符仅包含小写英文字母和数字 <code>1</code> 到 <code>9</code>。</li>
+<li>连续数字最多有 3 位。</li>
+</ul>
+<p>例如：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">原字符串：leetcode</span><br><span class="line"></span><br><span class="line">编码一： l | e | et | cod | e  →  l | 1 | 2 | 3 | e  →  l123e</span><br><span class="line">编码二：   leet   |   code    →       4 | 4        →  44</span><br></pre></td></tr></table></figure>
+
+<p>因此 <code>s1 = &quot;l123e&quot;</code>、<code>s2 = &quot;44&quot;</code> 的答案是 <code>true</code>。</p>
+<p>反例：<code>s1 = &quot;a5b&quot;</code>、<code>s2 = &quot;c5b&quot;</code>。两个原字符串的第一个字母必须分别为 <code>a</code>、<code>c</code>，显然不可能来自同一个字符串，所以返回 <code>false</code>。</p>
+<h2 id="二、为什么普通双指针不够？"><a href="#二、为什么普通双指针不够？" class="headerlink" title="二、为什么普通双指针不够？"></a>二、为什么普通双指针不够？</h2><p>普通字符串匹配只需要比较两个指针所指向的字符。但这道题的数字既可能代表一整个长度，也可能是多个长度拼接在一起。</p>
+<p>例如，数字串 <code>123</code> 有四种合法的拆分方式：</p>
+<table>
+<thead>
+<tr>
+<th>拆分方式</th>
+<th align="right">代表的未知字符数量</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>123</code></td>
+<td align="right">123</td>
+</tr>
+<tr>
+<td><code>1 + 23</code></td>
+<td align="right">24</td>
+</tr>
+<tr>
+<td><code>12 + 3</code></td>
+<td align="right">15</td>
+</tr>
+<tr>
+<td><code>1 + 2 + 3</code></td>
+<td align="right">6</td>
+</tr>
+</tbody></table>
+<p>因此，我们不能贪心地把连续数字一律解析成一个整数。例如，<code>&quot;12&quot;</code> 与 <code>&quot;3&quot;</code> 可以对应同一个长度为 3 的原字符串（把 <code>12</code> 拆成 <code>1 + 2</code>）。</p>
+<p>这意味着我们必须枚举不同的数字拆分方案。<strong>当一条路径匹配失败时，就回到之前的状态，尝试另一种拆分方式。</strong> 这正是 DFS 的用武之地。</p>
+<h2 id="三、核心思想：把数字看成通配符"><a href="#三、核心思想：把数字看成通配符" class="headerlink" title="三、核心思想：把数字看成通配符"></a>三、核心思想：把数字看成通配符</h2><p>先用一个简单例子理解：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">s1 = &quot;a2c&quot;       解析为：a ? ? c</span><br><span class="line">s2 = &quot;ab1c&quot;      解析为：a b ? c</span><br><span class="line">                          | | | |</span><br><span class="line">可能的原字符串：          a b b c</span><br></pre></td></tr></table></figure>
+
+<p>每个 <code>?</code> 都表示一个任意的小写字母。所以：</p>
+<ul>
+<li>两个真实字母相遇：必须相同。</li>
+<li>真实字母与 <code>?</code> 相遇：一定可以匹配。</li>
+<li><code>?</code> 与 <code>?</code> 相遇：一定可以匹配。</li>
+</ul>
+<p>我们根本不需要创建这些通配符，只需要记录还剩多少个 <code>?</code> 没有完成匹配。</p>
+<h3 id="生活类比：两个人走格子"><a href="#生活类比：两个人走格子" class="headerlink" title="生活类比：两个人走格子"></a>生活类比：两个人走格子</h3><p>想象两个人从同一条起跑线出发，每次经过字母就走一格，遇到数字就连续走相应数量的格子（格子内容未知）。</p>
+<p>一个人领先时，让落后的人先走，直到两个人再次并排。这时候才能比较两个新的真实字母是否相同。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">已经匹配的部分       尚未匹配的部分</span><br><span class="line"></span><br><span class="line">s1:  a b c  |  ? ? ?</span><br><span class="line">s2:  a b c  |</span><br><span class="line">                 ↑ s1 领先 3 个未知字符</span><br></pre></td></tr></table></figure>
+
+<p>这里不需要记住双方走过的完整路线，只需要记录领先或落后的距离。</p>
+<h2 id="四、设计三维-DP-状态"><a href="#四、设计三维-DP-状态" class="headerlink" title="四、设计三维 DP 状态"></a>四、设计三维 DP 状态</h2><p>定义 <code>dfs(i, j, d)</code>，表示在当前解析状态下，能否通过继续处理两个字符串使它们完全匹配。</p>
+<table>
+<thead>
+<tr>
+<th>状态</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>i</code></td>
+<td>s1 下一个待处理字符的下标</td>
+</tr>
+<tr>
+<td><code>j</code></td>
+<td>s2 下一个待处理字符的下标</td>
+</tr>
+<tr>
+<td><code>d</code></td>
+<td>s1 已解析的实际长度减去 s2 已解析的实际长度</td>
+</tr>
+</tbody></table>
+<p>注意：<code>d</code> 不是 <code>i-j</code>。数字可以代表多个原始字符，编码串的下标差不等于解析后的长度差。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">d &gt; 0：s1 有 d 个剩余未知字符，让 s2 追赶。</span><br><span class="line">d &lt; 0：s2 有 -d 个剩余未知字符，让 s1 追赶。</span><br><span class="line">d = 0：两边已对齐，可以比较真实字母或解析新的数字。</span><br></pre></td></tr></table></figure>
+
+<p>为什么只记录长度就够了？因为算法始终让落后一侧追赶。在落后一侧反超时，它一定刚刚读取了一个数字，因而反超的部分都是任意字符。已对齐的部分也已经检查过没有冲突，所以后续决策只取决于 <code>(i, j, d)</code>，不依赖此前具体用了哪种拆分。这就是 DP 的无后效性，也是状态设计正确的关键。</p>
+<h2 id="五、五种状态转移"><a href="#五、五种状态转移" class="headerlink" title="五、五种状态转移"></a>五、五种状态转移</h2><h3 id="1-解析-s1-的数字"><a href="#1-解析-s1-的数字" class="headerlink" title="1. 解析 s1 的数字"></a>1. 解析 s1 的数字</h3><p>如果 <code>d &lt;= 0</code>，s1 没有领先，可以尝试读取它的数字前缀。</p>
+<p>假设此次读取 <code>num</code> 个未知字符，数字结束的下标是 <code>p</code>，则转移至 <code>dfs(p+1, j, d+num)</code>。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">s1:  ... | 1 2 3 a ...</span><br><span class="line">           ↑ i</span><br><span class="line"></span><br><span class="line">p = i     读取 1    → dfs(i+1, j, d+1)</span><br><span class="line">p = i+1   读取 12   → dfs(i+2, j, d+12)</span><br><span class="line">p = i+2   读取 123  → dfs(i+3, j, d+123)</span><br></pre></td></tr></table></figure>
+
+<p>下一层递归还可以继续读取剩余的数字，因此所有切分方式都会被覆盖。</p>
+<h3 id="2-解析-s2-的数字"><a href="#2-解析-s2-的数字" class="headerlink" title="2. 解析 s2 的数字"></a>2. 解析 s2 的数字</h3><p>与 s1 的处理完全对称。如果 <code>d &gt;= 0</code>，s2 没有领先，可以读取它的数字前缀，转移至 <code>dfs(i, p+1, d-num)</code>。</p>
+<p><strong>记住：读取 s1 就加，读取 s2 就减。</strong></p>
+<h3 id="3-s1-的字母消耗-s2-的未知字符"><a href="#3-s1-的字母消耗-s2-的未知字符" class="headerlink" title="3. s1 的字母消耗 s2 的未知字符"></a>3. s1 的字母消耗 s2 的未知字符</h3><p>当 <code>d &lt; 0</code> 时，s2 还有未匹配的未知字符。如果 s1 当前是字母，就用这个字母消耗一个未知字符：<code>dfs(i+1, j, d+1)</code>。</p>
+<p>例如 <code>d=-2</code>，s1 读取一个 <code>b</code> 后，s2 还剩一个未知字符等待匹配，新的 <code>d=-1</code>。</p>
+<h3 id="4-s2-的字母消耗-s1-的未知字符"><a href="#4-s2-的字母消耗-s1-的未知字符" class="headerlink" title="4. s2 的字母消耗 s1 的未知字符"></a>4. s2 的字母消耗 s1 的未知字符</h3><p>当 <code>d &gt; 0</code> 时，s1 还有未匹配的未知字符。如果 s2 当前是字母，就进行 <code>dfs(i, j+1, d-1)</code>。</p>
+<h3 id="5-双方对齐，直接比较字母"><a href="#5-双方对齐，直接比较字母" class="headerlink" title="5. 双方对齐，直接比较字母"></a>5. 双方对齐，直接比较字母</h3><p>当 <code>d == 0</code>，且两个指针指向相同的真实字母时，可以直接匹配：<code>dfs(i+1, j+1, 0)</code>。</p>
+<p>如果两个真实字母不相同，就不存在能够使该分支成功的匹配方式。</p>
+<h3 id="状态转移图"><a href="#状态转移图" class="headerlink" title="状态转移图"></a>状态转移图</h3><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">                         dfs(i, j, d)</span><br><span class="line">                               |</span><br><span class="line">       +-----------------------+-----------------------+</span><br><span class="line">       |                       |                       |</span><br><span class="line">      d &lt; 0                   d = 0                   d &gt; 0</span><br><span class="line">      s1 追赶                 双方对齐                 s2 追赶</span><br><span class="line">       |                       |                       |</span><br><span class="line"> +-----+-----+          +------+------+          +-----+-----+</span><br><span class="line"> |           |          |      |      |          |           |</span><br><span class="line">s1 数字     s1 字母    s1数字 s2数字 匹配字母    s2 数字     s2 字母</span><br><span class="line">d+num       d+1        d+num  d-num  d不变       d-num       d-1</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>转移条件</th>
+<th>操作</th>
+<th>新状态</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>d &lt;= 0</code>，s1 当前是数字</td>
+<td>枚举数字前缀</td>
+<td><code>dfs(p+1,j,d+num)</code></td>
+</tr>
+<tr>
+<td><code>d &gt;= 0</code>，s2 当前是数字</td>
+<td>枚举数字前缀</td>
+<td><code>dfs(i,p+1,d-num)</code></td>
+</tr>
+<tr>
+<td><code>d &lt; 0</code>，s1 当前是字母</td>
+<td>消耗一个未知字符</td>
+<td><code>dfs(i+1,j,d+1)</code></td>
+</tr>
+<tr>
+<td><code>d &gt; 0</code>，s2 当前是字母</td>
+<td>消耗一个未知字符</td>
+<td><code>dfs(i,j+1,d-1)</code></td>
+</tr>
+<tr>
+<td><code>d == 0</code>，双方为相同字母</td>
+<td>同时移动指针</td>
+<td><code>dfs(i+1,j+1,0)</code></td>
+</tr>
+</tbody></table>
+<p>终止条件：两个字符串均处理完毕，并且 <code>d == 0</code>，就返回 <code>true</code>；若全部可行分支都失败，则返回 <code>false</code>。</p>
+<h2 id="六、手动模拟一次-DFS"><a href="#六、手动模拟一次-DFS" class="headerlink" title="六、手动模拟一次 DFS"></a>六、手动模拟一次 DFS</h2><p>使用 <code>s1 = &quot;a2c&quot;</code>、<code>s2 = &quot;ab1c&quot;</code>：</p>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>当前状态 <code>(i,j,d)</code></th>
+<th>操作</th>
+<th>下一状态</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><code>(0,0,0)</code></td>
+<td>两边字母 a 相同</td>
+<td><code>(1,1,0)</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>(1,1,0)</code></td>
+<td>s1 读取数字 2</td>
+<td><code>(2,1,2)</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>(2,1,2)</code></td>
+<td>s2 读取字母 b</td>
+<td><code>(2,2,1)</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>(2,2,1)</code></td>
+<td>s2 读取数字 1</td>
+<td><code>(2,3,0)</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>(2,3,0)</code></td>
+<td>两边字母 c 相同</td>
+<td><code>(3,4,0)</code></td>
+</tr>
+</tbody></table>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">初始       (0,0,0)</span><br><span class="line">             | 匹配 a</span><br><span class="line">           (1,1,0)</span><br><span class="line">             | s1 读取 2，欠账 +2</span><br><span class="line">           (2,1,2)</span><br><span class="line">             | s2 读取 b，欠账 -1</span><br><span class="line">           (2,2,1)</span><br><span class="line">             | s2 读取 1，欠账 -1</span><br><span class="line">           (2,3,0)</span><br><span class="line">             | 匹配 c</span><br><span class="line">           (3,4,0)  → true</span><br></pre></td></tr></table></figure>
+
+<p>再看原题较难的 <code>s1=&quot;l123e&quot;</code>、<code>s2=&quot;44&quot;</code>。选取 <code>123</code> 为 <code>1+2+3</code>，<code>44</code> 为 <code>4+4</code> 的一次成功路径：</p>
+<table>
+<thead>
+<tr>
+<th>当前状态</th>
+<th>操作</th>
+<th>新状态</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>(0,0,0)</code></td>
+<td>s2 读取第一个 4</td>
+<td><code>(0,1,-4)</code></td>
+</tr>
+<tr>
+<td><code>(0,1,-4)</code></td>
+<td>s1 读取 l</td>
+<td><code>(1,1,-3)</code></td>
+</tr>
+<tr>
+<td><code>(1,1,-3)</code></td>
+<td>s1 读取 1</td>
+<td><code>(2,1,-2)</code></td>
+</tr>
+<tr>
+<td><code>(2,1,-2)</code></td>
+<td>s1 读取 2</td>
+<td><code>(3,1,0)</code></td>
+</tr>
+<tr>
+<td><code>(3,1,0)</code></td>
+<td>s1 读取 3</td>
+<td><code>(4,1,3)</code></td>
+</tr>
+<tr>
+<td><code>(4,1,3)</code></td>
+<td>s2 读取第二个 4</td>
+<td><code>(4,2,-1)</code></td>
+</tr>
+<tr>
+<td><code>(4,2,-1)</code></td>
+<td>s1 读取 e</td>
+<td><code>(5,2,0)</code></td>
+</tr>
+</tbody></table>
+<p>两边都处理完毕，且长度差为 0。成功！</p>
+<h2 id="七、为什么需要记忆化搜索？"><a href="#七、为什么需要记忆化搜索？" class="headerlink" title="七、为什么需要记忆化搜索？"></a>七、为什么需要记忆化搜索？</h2><p>不同的数字切分方式可能到达相同的状态。例如 <code>111</code> 可以拆成 <code>1+11</code> 或 <code>11+1</code>，两者解析长度相同。在其他匹配条件相同的情况下，这些分支可能到达同一个 <code>(i,j,d)</code>。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">     数字 111</span><br><span class="line">    /        \</span><br><span class="line"> 1 + 11      11 + 1</span><br><span class="line">    \        /</span><br><span class="line">相同的后续状态（如果 i、j、d 均相同）</span><br><span class="line">         |</span><br><span class="line">     只计算一次</span><br></pre></td></tr></table></figure>
+
+<p>我们使用 <code>memo[i][j][d+OFFSET]</code> 记录搜索结果：</p>
+<table>
+<thead>
+<tr>
+<th align="right">值</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">-1</td>
+<td>未搜索</td>
+</tr>
+<tr>
+<td align="right">0</td>
+<td>无法匹配</td>
+</tr>
+<tr>
+<td align="right">1</td>
+<td>可以匹配</td>
+</tr>
+</tbody></table>
+<p>为什么需要 <code>OFFSET = 999</code>？题目规定连续数字最多三位，因此一次解析的数字最大为 999。又由于我们始终推进较短的一侧，读取数字仅可能将长度差拉近零或反向超出至多 999；读取字母只将长度差向零移动一格。因此从初始 <code>d=0</code> 出发，始终满足 <code>-999 &lt;= d &lt;= 999</code>。</p>
+<p>数组下标不能为负，所以给差值加上 999：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">实际差值： -999  ...  -1    0    1  ...  999</span><br><span class="line">数组下标：    0  ... 998  999 1000  ... 1998</span><br></pre></td></tr></table></figure>
+
+<p>第三维只需要 <code>2 * 999 + 1 = 1999</code> 个状态。这个偏移量也消除了对负数下标的特殊判断。</p>
+<h2 id="八、完整-C-23-代码（逐段注释）"><a href="#八、完整-C-23-代码（逐段注释）" class="headerlink" title="八、完整 C++23 代码（逐段注释）"></a>八、完整 C++23 代码（逐段注释）</h2><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">Solution</span> &#123;</span><br><span class="line"><span class="keyword">public</span>:</span><br><span class="line">    <span class="function"><span class="type">bool</span> <span class="title">possiblyEquals</span><span class="params">(string s1, string s2)</span> </span>&#123;</span><br><span class="line">        <span class="comment">// 两个编码字符串的长度，指针可以分别到达 n 和 m。</span></span><br><span class="line">        <span class="type">int</span> n = s1.<span class="built_in">size</span>(), m = s2.<span class="built_in">size</span>();</span><br><span class="line"></span><br><span class="line">        <span class="comment">// 单次读取的数字最多三位；利用追赶策略保证 d ∈ [-999,999]。</span></span><br><span class="line">        <span class="comment">// 加偏移量，把负数差值转换为合法数组下标。</span></span><br><span class="line">        <span class="keyword">constexpr</span> <span class="type">int</span> OFFSET = <span class="number">999</span>;</span><br><span class="line"></span><br><span class="line">        <span class="comment">// memo[i][j][d+OFFSET]：当前状态能否匹配成功。</span></span><br><span class="line">        <span class="comment">// -1 表示尚未搜索，0 表示失败，1 表示成功。</span></span><br><span class="line">        <span class="comment">// 使用 C++17 CTAD 推导三维 vector 的类型。</span></span><br><span class="line">        <span class="function">vector <span class="title">memo</span><span class="params">(n<span class="number">+1</span>,vector(m<span class="number">+1</span>,vector&lt;<span class="type">int</span>&gt;(OFFSET*<span class="number">2</span><span class="number">+1</span>,<span class="number">-1</span>)))</span></span>;</span><br><span class="line"></span><br><span class="line">        <span class="comment">// i/j 是两串下标，d 是 s1 已解析长度 - s2 已解析长度。</span></span><br><span class="line">        <span class="keyword">auto</span> dfs = [&amp;](<span class="keyword">this</span> <span class="keyword">auto</span> &amp;&amp; self,<span class="type">int</span> i, <span class="type">int</span> j ,<span class="type">int</span> d)-&gt;<span class="type">bool</span>&#123;</span><br><span class="line">            <span class="comment">// 两边都处理完毕时，只有没有剩余未知字符才算匹配成功。</span></span><br><span class="line">            <span class="keyword">if</span>(i == n &amp;&amp; j == m) <span class="keyword">return</span> d == <span class="number">0</span>;</span><br><span class="line"></span><br><span class="line">            <span class="comment">// res 是当前缓存状态的引用，修改 res 会直接更新 memo。</span></span><br><span class="line">            <span class="type">int</span> &amp; res = memo[i][j][d+OFFSET];</span><br><span class="line">            <span class="comment">// 已计算过的状态直接复用，无须再次搜索。</span></span><br><span class="line">            <span class="keyword">if</span>(res != <span class="number">-1</span>) <span class="keyword">return</span> res;</span><br><span class="line"></span><br><span class="line">            <span class="comment">// 情况一：s1 尚未领先，尝试解析 s1 的数字。</span></span><br><span class="line">            <span class="keyword">if</span>(d &lt;= <span class="number">0</span>)&#123;</span><br><span class="line">                <span class="type">int</span> num = <span class="number">0</span>;</span><br><span class="line">                <span class="comment">// 每次多读取一位连续数字，枚举 1、12、123 等不同前缀。</span></span><br><span class="line">                <span class="keyword">for</span>(<span class="type">int</span> p = i; p &lt; n &amp;&amp; <span class="built_in">isdigit</span>(s1[p]); p++)&#123;</span><br><span class="line">                    <span class="comment">// 将数字字符转换为数值，逐位构造整数。</span></span><br><span class="line">                    num = num*<span class="number">10</span> + s1[p] - <span class="string">&#x27;0&#x27;</span>;</span><br><span class="line">                    <span class="comment">// 读取 num 个未知字符，使 s1 的解析长度增加 num。</span></span><br><span class="line">                    <span class="comment">// 只要一个分支成功，就缓存成功并提前返回。</span></span><br><span class="line">                    <span class="keyword">if</span>(<span class="built_in">self</span>(p<span class="number">+1</span>,j,d+num)) <span class="keyword">return</span> res = <span class="number">1</span>;</span><br><span class="line">                &#125;</span><br><span class="line">            &#125;</span><br><span class="line"></span><br><span class="line">            <span class="comment">// 情况二：s2 尚未领先，尝试解析 s2 的数字（与 s1 对称）。</span></span><br><span class="line">            <span class="keyword">if</span>(d &gt;= <span class="number">0</span>)&#123;</span><br><span class="line">                <span class="type">int</span> num = <span class="number">0</span>;</span><br><span class="line">                <span class="keyword">for</span>(<span class="type">int</span> p = j; p &lt; m &amp;&amp; <span class="built_in">isdigit</span>(s2[p]); p++)&#123;</span><br><span class="line">                    num = num*<span class="number">10</span> + s2[p] - <span class="string">&#x27;0&#x27;</span>;</span><br><span class="line">                    <span class="comment">// s2 的解析长度增加 num，因此长度差减去 num。</span></span><br><span class="line">                    <span class="keyword">if</span>(<span class="built_in">self</span>(i,p<span class="number">+1</span>,d-num)) <span class="keyword">return</span> res =<span class="number">1</span>;</span><br><span class="line">                &#125;</span><br><span class="line">            &#125;</span><br><span class="line"></span><br><span class="line">            <span class="comment">// 情况三：d&lt;0，s2 还有未知字符；用 s1 的一个字母消耗它。</span></span><br><span class="line">            <span class="comment">// i&lt;n 防止越界，isalpha 保证当前读取的是真实字母。</span></span><br><span class="line">            <span class="keyword">if</span>(d&lt; <span class="number">0</span> &amp;&amp; i &lt; n &amp;&amp; <span class="built_in">isalpha</span>(s1[i]))&#123;</span><br><span class="line">                <span class="keyword">if</span>(<span class="built_in">self</span>(i<span class="number">+1</span>,j,d<span class="number">+1</span>)) <span class="keyword">return</span> res =<span class="number">1</span>;</span><br><span class="line">            &#125;</span><br><span class="line"></span><br><span class="line">            <span class="comment">// 情况四：d&gt;0，s1 还有未知字符；用 s2 的一个字母消耗它。</span></span><br><span class="line">            <span class="keyword">if</span>(d &gt; <span class="number">0</span> &amp;&amp; j &lt; m &amp;&amp; <span class="built_in">isalpha</span>(s2[j]))&#123;</span><br><span class="line">                <span class="keyword">if</span>(<span class="built_in">self</span>(i,j<span class="number">+1</span>,d<span class="number">-1</span>)) <span class="keyword">return</span> res = <span class="number">1</span>;</span><br><span class="line">            &#125;</span><br><span class="line"></span><br><span class="line">            <span class="comment">// 情况五：双方对齐，且真实字母完全相同，才可同时前进。</span></span><br><span class="line">            <span class="comment">// 若 s1 是字母且两者相等，s2 也必然是字母，无须重复检查。</span></span><br><span class="line">            <span class="keyword">if</span>(d==<span class="number">0</span> &amp;&amp; i &lt; n &amp;&amp; j &lt; m &amp;&amp; <span class="built_in">isalpha</span>(s1[i]) &amp;&amp; s1[i] == s2[j])</span><br><span class="line">                <span class="keyword">if</span>(<span class="built_in">self</span>(i<span class="number">+1</span>,j<span class="number">+1</span>,<span class="number">0</span>)) <span class="keyword">return</span> res = <span class="number">1</span>;</span><br><span class="line"></span><br><span class="line">            <span class="comment">// 所有合法分支都尝试失败：缓存失败，避免重复计算。</span></span><br><span class="line">            <span class="keyword">return</span> res = <span class="number">0</span>;</span><br><span class="line">        &#125;;</span><br><span class="line"></span><br><span class="line">        <span class="comment">// 两个指针从开头出发，初始长度差为 0。</span></span><br><span class="line">        <span class="keyword">return</span> <span class="built_in">dfs</span>(<span class="number">0</span>,<span class="number">0</span>,<span class="number">0</span>);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<h3 id="代码中值得掌握的-C-技巧"><a href="#代码中值得掌握的-C-技巧" class="headerlink" title="代码中值得掌握的 C++ 技巧"></a>代码中值得掌握的 C++ 技巧</h3><ul>
+<li><strong>递归 Lambda</strong>：<code>this auto&amp;&amp; self</code> 是 C++23 显式对象形参的写法，使递归逻辑可以局部封装。需要支持该特性的编译器。</li>
+<li><strong>引用复用</strong>：<code>int&amp; res = memo[...]</code> 绑定缓存位置，修改 <code>res</code> 就是更新原数组。</li>
+<li><strong>提前返回</strong>：<code>return res = 1</code> 同时保存状态并返回成功。只要一个分支成功，就无须继续枚举。</li>
+<li><strong>隐式回溯</strong>：<code>i、j、d</code> 按值传递，递归返回时原有状态自然保留，不需要手动撤销。</li>
+<li><strong>对称转移</strong>：读取 s1 就增加差值，读取 s2 就减少差值，减少记忆负担。</li>
+</ul>
+<h2 id="九、复杂度分析"><a href="#九、复杂度分析" class="headerlink" title="九、复杂度分析"></a>九、复杂度分析</h2><p>设两串长度分别为 <code>n</code>、<code>m</code>，差值状态数量为 <code>D = 1999</code>。每次数字枚举最多 3 步，因此每个状态的计算为常数时间。</p>
+<ul>
+<li>时间复杂度：<code>O(n * m * D)</code>。</li>
+<li>空间复杂度：<code>O(n * m * D)</code>，包含记忆化数组；递归栈额外为 <code>O(n + m)</code>。</li>
+</ul>
+<p>在本题 D 为固定常数时，也可以简写为 <code>O(nm)</code>。最大长度均为 40 时，共分配 <code>41 * 41 * 1999 = 3,360,319</code> 个整数状态。</p>
+<p>由于本题只要求判断存在性，还可以进一步把 <code>int</code> 缓存改为 <code>char</code> 三态缓存，或仅记录已经失败的状态，降低内存占用。本文保留原代码的三态记忆化设计，方便理解和复习。</p>
+<h2 id="十、总结"><a href="#十、总结" class="headerlink" title="十、总结"></a>十、总结</h2><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">普通想法：枚举所有原字符串（不可行）</span><br><span class="line">              ↓</span><br><span class="line">数字看成未知字符，不真正构造字符</span><br><span class="line">              ↓</span><br><span class="line">双指针 + 长度差 d 记录未匹配部分</span><br><span class="line">              ↓</span><br><span class="line">DFS 枚举不同的数字拆分方式</span><br><span class="line">              ↓</span><br><span class="line">记忆化搜索：相同状态只计算一次</span><br><span class="line">              ↓</span><br><span class="line">两边处理完毕且 d=0，即匹配成功</span><br></pre></td></tr></table></figure>
+
+<p>这道题最值得学习的不是背诵五种转移，而是 <strong>状态设计</strong>。当两个下标不能完整描述字符串匹配过程时，找到一个能够补足信息的状态维度——这里就是长度差 <code>d</code>。利用已对齐前缀不再影响后续匹配的性质，把复杂的字符串还原问题转化成有限的状态搜索。</p>
+<p>类似题目推荐：<a target="_blank" rel="noopener" href="https://leetcode.cn/problems/decode-ways/">91. 解码方法</a>、<a target="_blank" rel="noopener" href="https://leetcode.cn/problems/interleaving-string/">97. 交错字符串</a>、<a target="_blank" rel="noopener" href="https://leetcode.cn/problems/wildcard-matching/">44. 通配符匹配</a>。</p>
+
+        
+        <nav class="post-pager" aria-label="文章导航">
+            
+            <span class="post-pager-placeholder" aria-hidden="true"></span>
+            
+            
+            <a class="post-pager-item post-pager-next" href="/2026/12/06/leetcode-1114/" rel="next">
+                <span class="post-pager-label">下一篇 →</span>
+                <span class="post-pager-title">LeetCode 1114. 按序打印：深入理解 C++ 多线程同步的九种实现</span>
+            </a>
+            
+        </nav>
+        
+        
+        <br />
+        <div id="comment-container">
+        </div>
+        <div id="disqus_thread"></div>
+        <div id="lv-container"></div>
+        <div class="giscus"></div>
+    </div>
+</div>
+
+    </div>
+</div>
+
+
+<footer class="footer">
+    <ul class="list-inline text-center">
+        
+        
+
+        
+
+        
+
+        
+        <li>
+            <a target="_blank"  href="https://github.com/yuexihuanchen">
+                            <span class="fa-stack fa-lg">
+                                <i class="iconfont icon-github"></i>
+                            </span>
+            </a>
+        </li>
+        
+
+        
+
+    </ul>
+    
+    
+        <p class="visit-stats" aria-label="全站访问统计">
+    
+    <span class="visit-stat" title="由不蒜子提供的去重访客估算">
+        <span class="visit-stat-label">全站访客（估算）</span>
+        <strong id="busuanzi_value_site_uv" aria-live="polite">—</strong>
+    </span>
+    <span class="visit-stat">
+        <span class="visit-stat-label">全站浏览量</span>
+        <span><strong id="busuanzi_value_site_pv" aria-live="polite">—</strong> 次</span>
+    </span>
+</p>
+
+    
+    <p>Created By <a target="_blank" rel="noopener" href="https://hexo.io/">Hexo</a>  Theme <a target="_blank" rel="noopener" href="https://github.com/aircloud/hexo-theme-aircloud">AirCloud</a></p>
+</footer>
+
+
+
+
+</body>
+
+<script>
+    // We expose some of the variables needed by the front end
+    window.hexo_search_path = "search.json"
+    window.hexo_root = "/"
+    window.isPost = true
+</script>
+
+<script src="/js/index.js"></script>
+
+
+<script src="/js/snowfall.js" defer></script>
+
+
+
+<script src="/js/post-enhance.js" defer></script>
+
+
+<script data-site-url="https://yuexihuanchen.github.io">
+    if (location.origin === new URL(document.currentScript.dataset.siteUrl).origin) {
+        const counter = document.createElement('script');
+        counter.src = 'https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js';
+        document.head.appendChild(counter);
+    } else {
+        const note = '本地预览不加载不蒜子统计，部署到 GitHub Pages 后自动显示';
+        document.querySelectorAll('.visit-stats').forEach((el) => {
+            if (!el.querySelector('.visit-stats-local-hint')) {
+                const hint = document.createElement('span');
+                hint.className = 'visit-stats-local-hint';
+                hint.textContent = note;
+                el.appendChild(hint);
+            }
+        });
+        const pagePv = document.getElementById('busuanzi_value_page_pv');
+        if (pagePv) pagePv.title = note;
+    }
+</script>
+
+
+
+
+
+
+</html>
